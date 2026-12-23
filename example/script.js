@@ -76,14 +76,14 @@ function resizeAll() {
 
 function updateScrollTargets() {
   const vh = window.innerHeight;
-  const crossfadeZone = vh * 0.75; // Distance over which two studios crossfade
+  const crossfadeZone = vh * 0.75;
 
   let blendedBg = [...studios[0].bgRgb];
 
   studios.forEach((s, i) => {
     const rect = s.section.getBoundingClientRect();
 
-    // 1. Crossfade opacity (next studio fades in at the exact rate previous fades out)
+    // 1. Crossfade opacity between consecutive studios
     const entryAlpha =
       i === 0 ? 1 : clamp((vh - rect.top) / crossfadeZone, 0, 1);
     const exitAlpha =
@@ -93,7 +93,7 @@ function updateScrollTargets() {
 
     s.targetOpacity = Math.min(entryAlpha, exitAlpha);
 
-    // 2. Morph ambient background color smoothly between studios
+    // 2. Morph ambient background color smoothly across all 3 studios
     if (i > 0 && entryAlpha > 0) {
       const prevBg = studios[i - 1].bgRgb;
       blendedBg = [
@@ -108,11 +108,9 @@ function updateScrollTargets() {
     const endOffset = -(s.section.offsetHeight - vh);
     const progress = clamp((startOffset - rect.top) / (startOffset - endOffset), 0, 1);
 
-    // Finish intro by 76% scroll so the final logo holds while user reads the overlay
     const videoProgress = Math.min(progress / 0.76, 1);
     s.targetFrame = videoProgress * (s.frameCount - 1);
 
-    // Show left-side overlay after intro finishes, hide it cleanly before crossfade
     const showOverlay = progress >= 0.68 && exitAlpha > 0.55;
     s.overlay.classList.toggle('is-visible', showOverlay);
   });
@@ -122,7 +120,6 @@ function updateScrollTargets() {
 
 function animate() {
   studios.forEach((s) => {
-    // Smoothly ease opacity & subtle zoom during crossfade
     s.currentOpacity += (s.targetOpacity - s.currentOpacity) * 0.14;
     if (s.currentOpacity < 0.004) {
       s.backdrop.style.opacity = '0';
@@ -135,7 +132,6 @@ function animate() {
     const subtleScale = 1 + (1 - s.currentOpacity) * 0.04;
     s.backdrop.style.transform = `scale(${subtleScale.toFixed(4)})`;
 
-    // Smoothly ease frame scrubbing (forward & rewind)
     s.currentFrame += (s.targetFrame - s.currentFrame) * 0.14;
     const frameIndex = Math.round(s.currentFrame);
 
@@ -148,7 +144,6 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-// Draw first frame as soon as it loads
 studios.forEach((s) => {
   s.images[0].onload = () => drawCover(s, s.images[0]);
 });
