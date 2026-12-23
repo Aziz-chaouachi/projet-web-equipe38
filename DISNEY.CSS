@@ -1,0 +1,2803 @@
+@charset "UTF-8";
+/* ==========================================================================
+   CineFigures — Feuille de style de l'équipe (L2BC — ESEN La Manouba)
+   Auteur de la partie Disney : Soumayla Sidi Bechir
+   --------------------------------------------------------------------------
+   SOMMAIRE
+   PARTIE A — BASE PARTAGÉE (réutilisable par toutes les pages de l'équipe)
+     A1. Variables de charte (:root)
+     A2. Reset & base typographique
+     A3. Header / nav / nav d'ancres (GRID + FLEX, sticky)
+     A4. Boutons & utilitaires
+     A5. Footer (GRID)
+   PARTIE B — PAGE DISNEY (tout est préfixé .page-disney : aucune interférence)
+     B1. Décors & animations (@keyframes)
+     B2. Bannière + vitrine d'aperçu (CSS pur)
+     B3. Collections par film + thèmes (:target)
+     B4. Layout 3 colonnes (grid-template-areas)
+     B5. Asides de filtres
+     B6. Cartes produits
+     B7. Filtrage CSS pur (:checked / :target) + tri (:has) + compteur
+     B8. Nouveautés (rail scroll-snap)
+     B9. Éditions limitées
+     B10. Packs cadeaux
+     B11. Guide des tailles (tableaux)
+     B12. Scrollbars personnalisées
+     B13. Responsive (1200 / 992 / 768 / 480)
+     B14. Accessibilité & préférences utilisateur
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PARTIE A — BASE PARTAGÉE
+   A1. Variables de charte : 3 couleurs principales + accents de thème
+   ========================================================================== */
+:root {
+    /* Couleurs principales : bleu nuit magique, or doux, blanc cassé / bleu glace */
+    --couleur-principale: #0b1d51;
+    --couleur-nuit: #061029;
+    --couleur-secondaire: #f5c542;
+    --couleur-or-clair: #ffd966;
+    --couleur-accent: #1c4ed8;
+    --couleur-glace: #eaf0fb;
+    --blanc-casse: #f7f9ff;
+    --surface: #ffffff;
+
+    /* Encres & neutres */
+    --encre: #14213d;
+    --encre-douce: #52607a;
+    --bordure-nue: rgba(11, 29, 81, .10);
+
+    /* Tons sémantiques discrets */
+    --succes: #15803d;
+    --attention: #b45309;
+    --danger: #e11d48;
+    --info: #0ea5e9;
+
+    /* Polices (2 Google Fonts maximum) */
+    --police-titre: 'Cinzel', Georgia, serif;
+    --police-texte: 'Poppins', Arial, sans-serif;
+
+    /* Ombres, rayons, bordures */
+    --ombre-douce: 0 6px 18px rgba(11, 29, 81, .08);
+    --ombre-carte: 0 12px 28px rgba(11, 29, 81, .10);
+    --ombre-forte: 0 22px 48px rgba(6, 16, 41, .28);
+    --rayon-carte: 18px;
+    --rayon-petit: 12px;
+    --rayon-pilule: 999px;
+    --bordure-fine: 1px solid var(--bordure-nue);
+
+    /* Gabarits */
+    --largeur-max: 1240px;
+    --largeur-boutique: 1460px;
+    --hauteur-entete: 122px;
+    --transition-douce: .35s ease;
+}
+
+/* A2. Reset & base -------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Les ancres arrivent juste sous le header collé */
+    scroll-padding-top: calc(var(--hauteur-entete) + 18px);
+}
+
+body {
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--encre);
+    background-color: var(--blanc-casse);
+    /* Fond en couches : aurores bleu / or / violet */
+    background-image:
+        radial-gradient(1100px 620px at 10% -10%, rgba(28, 78, 216, .12), transparent 62%),
+        radial-gradient(900px 520px at 94% 2%, rgba(245, 197, 66, .16), transparent 64%),
+        radial-gradient(900px 620px at 50% 106%, rgba(124, 58, 237, .09), transparent 60%);
+    background-attachment: fixed;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* Sélecteur de groupe : titres */
+h1, h2, h3, h4 {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--couleur-principale);
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* A3. Header / navigation ------------------------------------------------- */
+.entete-site {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(100deg, #061029 0%, #0d2563 55%, #123a8f 100%);
+    border-bottom: 2px solid rgba(245, 197, 66, .35);
+    box-shadow: 0 6px 24px rgba(6, 16, 41, .28);
+}
+
+.conteneur-entete {
+    width: 92%;
+    max-width: var(--largeur-boutique);
+    margin: 0 auto;
+    padding: 12px 0;
+    display: grid;                     /* GRID : logo | menu */
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo-site {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    transition: transform var(--transition-douce);
+}
+
+.logo-site:hover {
+    transform: scale(1.04);
+}
+
+.logo-svg {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(245, 197, 66, .35));
+}
+
+.texte-logo {
+    font-family: var(--police-titre);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.logo-accent {
+    color: var(--couleur-secondaire);
+}
+
+.liste-menu {
+    display: flex;                     /* FLEX : alignements du menu */
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px 18px;
+}
+
+/* Sélecteur descendant : nav a */
+.menu-principal a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 2px;
+    font-size: .92rem;
+    font-weight: 500;
+    color: #e6eeff;
+    transition: color var(--transition-douce);
+}
+
+/* Pseudo-élément : soulignement animé */
+.menu-principal a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    transition: width var(--transition-douce);
+}
+
+.menu-principal a:hover,
+.menu-principal a:focus-visible,
+.menu-principal a.lien-actif {
+    color: var(--couleur-secondaire);
+}
+
+.menu-principal a:hover::after,
+.menu-principal a.lien-actif::after {
+    width: 100%;
+}
+
+.badge-panier,
+.badge-favoris {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+    font-size: .74rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: var(--rayon-pilule);
+}
+
+.badge-favoris {
+    background-color: rgba(225, 29, 72, .9);
+    color: #ffffff;
+}
+
+.menu-principal a.lien-panier {
+    background-color: rgba(245, 197, 66, .14);
+    border: 1px solid var(--couleur-secondaire);
+    padding: 8px 16px;
+    border-radius: var(--rayon-pilule);
+    color: var(--couleur-secondaire);
+    transition: background-color var(--transition-douce), color var(--transition-douce), transform var(--transition-douce);
+}
+
+.menu-principal a.lien-panier::after {
+    display: none;
+}
+
+.menu-principal a.lien-panier:hover {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+    transform: translateY(-2px);
+}
+
+.menu-principal a.lien-panier:hover .badge-panier {
+    background-color: var(--couleur-nuit);
+    color: var(--couleur-secondaire);
+}
+
+/* Barre d'ancres secondaire */
+.nav-ancres {
+    background-color: rgba(6, 16, 41, .55);
+    border-top: 1px solid rgba(245, 197, 66, .18);
+}
+
+.nav-ancres ul {
+    width: 92%;
+    max-width: var(--largeur-boutique);
+    margin: 0 auto;
+    padding: 8px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.nav-ancres a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: .8rem;
+    font-weight: 500;
+    color: #cfe0ff;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: var(--rayon-pilule);
+    transition: background-color var(--transition-douce), color var(--transition-douce), border-color var(--transition-douce);
+}
+
+.nav-ancres a:hover,
+.nav-ancres a:focus-visible {
+    background-color: rgba(245, 197, 66, .18);
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-or-clair);
+}
+
+/* A4. Boutons & utilitaires ---------------------------------------------- */
+.btn-primaire,
+.btn-secondaire {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 28px;
+    border-radius: var(--rayon-pilule);
+    font-weight: 600;
+    font-size: .95rem;
+    transition: transform var(--transition-douce), background-color var(--transition-douce), box-shadow var(--transition-douce), color var(--transition-douce);
+}
+
+.btn-primaire {
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+    box-shadow: 0 10px 24px rgba(245, 197, 66, .32);
+}
+
+.btn-primaire:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 16px 32px rgba(245, 197, 66, .45);
+}
+
+.btn-secondaire {
+    background-color: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .55);
+    color: #ffffff;
+}
+
+.btn-secondaire:hover {
+    background-color: #ffffff;
+    color: var(--couleur-principale);
+    transform: translateY(-4px);
+}
+
+.conteneur {
+    width: 92%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+}
+
+.conteneur-large {
+    width: 94%;
+    max-width: var(--largeur-boutique);
+    margin: 0 auto;
+}
+
+.entete-section {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.surtitre-section {
+    display: inline-block;
+    color: var(--couleur-accent);
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.entete-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.entete-section p {
+    color: var(--encre-douce);
+}
+
+.entete-section--clair h2 {
+    color: #ffffff;
+}
+
+.entete-section--clair p {
+    color: #cbd8f7;
+}
+
+.entete-section--clair .surtitre-section {
+    color: var(--couleur-secondaire);
+}
+
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 200;
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+    padding: 10px 18px;
+    border-radius: 0 0 var(--rayon-petit) 0;
+    font-weight: 600;
+}
+
+.lien-evitement:focus {
+    left: 0;
+}
+
+/* Interrupteurs CSS : visuellement masqués mais focusables au clavier */
+.filtre-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Sprite SVG interne */
+.sprite-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* A5. Footer ------------------------------------------------------------- */
+.pied-page {
+    background: linear-gradient(135deg, #061029 0%, #0d2563 60%, #123a8f 100%);
+    color: #dbe6ff;
+    padding-top: 54px;
+    border-top: 2px solid rgba(245, 197, 66, .35);
+}
+
+.conteneur-footer {
+    width: 92%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding-bottom: 38px;
+    display: grid;                     /* GRID : 4 colonnes */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 34px;
+}
+
+.logo-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--police-titre);
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.logo-svg--footer {
+    width: 38px;
+    height: 38px;
+}
+
+.titre-colonne-footer {
+    font-size: 1.05rem;
+    color: var(--couleur-secondaire);
+    margin-bottom: 14px;
+}
+
+.colonne-footer p {
+    font-size: .92rem;
+    color: #cbd8f7;
+    margin-bottom: 8px;
+}
+
+.colonne-footer i {
+    color: var(--couleur-secondaire);
+    margin-right: 8px;
+}
+
+.adresse-footer {
+    font-style: normal;
+}
+
+.liens-footer li {
+    margin-bottom: 8px;
+}
+
+.liens-footer a,
+.adresse-footer a,
+.liens-externes a {
+    font-size: .92rem;
+    color: #cbd8f7;
+    transition: color var(--transition-douce), padding-left var(--transition-douce);
+}
+
+.liens-footer a:hover,
+.adresse-footer a:hover,
+.liens-externes a:hover {
+    color: var(--couleur-secondaire);
+    padding-left: 5px;
+}
+
+.liens-externes {
+    margin-top: 12px;
+    line-height: 2;
+}
+
+.signature-footer {
+    color: var(--couleur-or-clair);
+}
+
+.bas-footer {
+    text-align: center;
+    padding: 18px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    font-size: .85rem;
+    color: #a9bce8;
+}
+
+.lien-haut {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--couleur-secondaire);
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   PARTIE B — PAGE DISNEY (scope .page-disney)
+   B1. Décors & animations
+   ========================================================================== */
+@keyframes apparitionHaut {
+    from { opacity: 0; transform: translateY(34px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes apparitionDroite {
+    from { opacity: 0; transform: translateX(40px) scale(.96); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes flottementDoux {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes scintillement {
+    0%   { opacity: .2; transform: scale(.8); }
+    50%  { opacity: 1;  transform: scale(1.3); }
+    100% { opacity: .2; transform: scale(.8); }
+}
+
+@keyframes lueurBouton {
+    0%   { box-shadow: 0 0 0 0 rgba(245, 197, 66, .55); }
+    70%  { box-shadow: 0 0 0 16px rgba(245, 197, 66, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0); }
+}
+
+@keyframes deriveAurore {
+    0%   { transform: translate3d(-4%, 0, 0) scale(1); opacity: .55; }
+    50%  { transform: translate3d(4%, -3%, 0) scale(1.12); opacity: .85; }
+    100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: .55; }
+}
+
+@keyframes pulsationCible {
+    0%   { box-shadow: 0 0 0 0 rgba(245, 197, 66, .5); }
+    100% { box-shadow: 0 0 0 18px rgba(245, 197, 66, 0); }
+}
+
+/* B2. Bannière + vitrine d'aperçu ---------------------------------------- */
+.page-disney .banniere-disney {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    padding: 84px 0 92px;
+    background: linear-gradient(135deg, #050d22 0%, #0e2a75 52%, #1c4ed8 100%);
+}
+
+/* Aurore animée en fond de bannière */
+.page-disney .banniere-disney::before {
+    content: "";
+    position: absolute;
+    inset: -20% -10%;
+    background-image:
+        radial-gradient(420px 300px at 22% 30%, rgba(245, 197, 66, .30), transparent 65%),
+        radial-gradient(520px 340px at 78% 62%, rgba(56, 189, 248, .28), transparent 68%),
+        radial-gradient(380px 280px at 55% 12%, rgba(167, 139, 250, .26), transparent 70%);
+    animation: deriveAurore 18s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.page-disney .etoiles-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.page-disney .etoile {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--couleur-or-clair);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--couleur-or-clair);
+    animation: scintillement 3s infinite ease-in-out;
+}
+
+.page-disney .etoile-1 { top: 18%; left: 12%; animation-delay: 0s; }
+.page-disney .etoile-2 { top: 30%; right: 16%; animation-delay: .8s; }
+.page-disney .etoile-3 { bottom: 24%; left: 24%; animation-delay: 1.5s; }
+.page-disney .etoile-4 { top: 14%; right: 34%; animation-delay: 2.1s; }
+.page-disney .etoile-5 { bottom: 18%; right: 12%; animation-delay: .4s; }
+.page-disney .etoile-6 { top: 52%; left: 46%; animation-delay: 1.1s; }
+
+.page-disney .chateau-decor {
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    width: 760px;
+    max-width: 96%;
+    transform: translateX(-50%);
+    color: #0a1a44;
+    opacity: .5;
+    pointer-events: none;
+}
+
+.page-disney .conteneur-banniere {
+    position: relative;
+    width: 92%;
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 46px;
+}
+
+.page-disney .colonne-texte-banniere {
+    animation: apparitionHaut .9s ease-out both;
+}
+
+.page-disney .badge-univers {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(245, 197, 66, .16);
+    border: 1px solid var(--couleur-secondaire);
+    color: var(--couleur-or-clair);
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: var(--rayon-pilule);
+    margin-bottom: 18px;
+    animation: flottementDoux 3.4s ease-in-out infinite;
+}
+
+.page-disney .titre-principal {
+    font-size: 3.5rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, .4);
+}
+
+.page-disney .titre-principal span {
+    color: var(--couleur-secondaire);
+}
+
+.page-disney .texte-banniere {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #dbe6ff;
+    margin-bottom: 22px;
+}
+
+.page-disney .texte-banniere strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.page-disney .citation-disney {
+    border-left: 3px solid var(--couleur-secondaire);
+    padding: 6px 0 6px 18px;
+    margin-bottom: 28px;
+}
+
+.page-disney .citation-disney p {
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    color: var(--couleur-or-clair);
+}
+
+.page-disney .auteur-citation {
+    font-family: var(--police-texte);
+    font-size: .85rem;
+    color: #b9cbf5;
+    margin-top: 4px;
+}
+
+.page-disney .boutons-banniere {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.page-disney .boutons-banniere .btn-primaire {
+    animation: lueurBouton 2.6s infinite;
+}
+
+.page-disney .stats-banniere {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-disney .stats-banniere li {
+    background-color: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: var(--rayon-petit);
+    padding: 8px 16px;
+    font-size: .82rem;
+    color: #cfe0ff;
+}
+
+.page-disney .stats-banniere strong {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    color: var(--couleur-secondaire);
+}
+
+/* Vitrine d'aperçu commutable */
+.page-disney .vitrine-apercu {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(245, 197, 66, .4);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: var(--ombre-forte);
+    backdrop-filter: blur(4px);
+    animation: apparitionDroite 1s ease-out .2s both;
+}
+
+.page-disney .etiquettes-apercu {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.page-disney .etiquette-apercu {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 6px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #e6eeff;
+    background-color: rgba(6, 16, 41, .45);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: var(--rayon-pilule);
+    cursor: pointer;
+    transition: background-color var(--transition-douce), color var(--transition-douce), transform var(--transition-douce), border-color var(--transition-douce);
+}
+
+.page-disney .etiquette-apercu:hover {
+    transform: translateY(-2px);
+    border-color: var(--couleur-secondaire);
+}
+
+.page-disney #apercu-simba:checked ~ .etiquettes-apercu label[for="apercu-simba"] {
+    background: linear-gradient(135deg, #f0b429, #b45309);
+    color: #2b1608;
+    border-color: transparent;
+}
+
+.page-disney #apercu-elsa:checked ~ .etiquettes-apercu label[for="apercu-elsa"] {
+    background: linear-gradient(135deg, #7dd3fc, #1d4ed8);
+    color: #05203f;
+    border-color: transparent;
+}
+
+.page-disney #apercu-woody:checked ~ .etiquettes-apercu label[for="apercu-woody"] {
+    background: linear-gradient(135deg, #facc15, #7c3aed);
+    color: #2e1065;
+    border-color: transparent;
+}
+
+.page-disney #apercu-simba:focus-visible ~ .etiquettes-apercu label[for="apercu-simba"],
+.page-disney #apercu-elsa:focus-visible ~ .etiquettes-apercu label[for="apercu-elsa"],
+.page-disney #apercu-woody:focus-visible ~ .etiquettes-apercu label[for="apercu-woody"] {
+    outline: 3px solid var(--couleur-or-clair);
+    outline-offset: 3px;
+}
+
+.page-disney .scene-apercu {
+    position: relative;
+    height: 380px;
+    border-radius: var(--rayon-carte);
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .22), rgba(6, 16, 41, .55));
+}
+
+.page-disney .apercu {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.96);
+    transition: opacity .45s ease, transform .45s ease, visibility .45s;
+}
+
+.page-disney .apercu img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: #ffffff;
+    font-size: .8rem;
+}
+
+.page-disney .apercu .visuel-secours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 14% 18% 26%;
+    color: var(--theme-a, #f5c542);
+    opacity: .55;
+}
+
+.page-disney #apercu-simba:checked ~ .scene-apercu .apercu--simba,
+.page-disney #apercu-elsa:checked ~ .scene-apercu .apercu--elsa,
+.page-disney #apercu-woody:checked ~ .scene-apercu .apercu--woody {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.page-disney .apercu figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px;
+    display: grid;
+    gap: 3px;
+    background: linear-gradient(to top, rgba(4, 10, 28, .94) 20%, rgba(4, 10, 28, .35) 75%, transparent);
+}
+
+.page-disney .film-apercu {
+    font-size: .74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--theme-a, #f5c542);
+}
+
+.page-disney .nom-apercu {
+    font-family: var(--police-titre);
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.page-disney .prix-apercu {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--couleur-or-clair);
+}
+
+.page-disney .lien-apercu {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #cfe0ff;
+    transition: gap var(--transition-douce), color var(--transition-douce);
+}
+
+.page-disney .lien-apercu:hover {
+    gap: 13px;
+    color: var(--couleur-secondaire);
+}
+
+.page-disney .note-apercu {
+    margin-top: 12px;
+    text-align: center;
+    font-size: .78rem;
+    color: #b9cbf5;
+}
+
+/* B3. Collections par film + thèmes -------------------------------------- */
+.page-disney .theme-roi-lion {
+    --theme-a: #f0b429;
+    --theme-b: #b45309;
+    --theme-fond: #fff7e6;
+    --theme-encre: #3b1f0b;
+}
+
+.page-disney .theme-reine-neiges {
+    --theme-a: #38bdf8;
+    --theme-b: #1d4ed8;
+    --theme-fond: #eff8ff;
+    --theme-encre: #0c2a52;
+}
+
+.page-disney .theme-toy-story {
+    --theme-a: #facc15;
+    --theme-b: #7c3aed;
+    --theme-fond: #f6f1ff;
+    --theme-encre: #2e1065;
+}
+
+.page-disney .section-films {
+    padding: 74px 0 46px;
+}
+
+.page-disney .grille-films {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.page-disney .carte-film {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--couleur-principale);
+    border: 2px solid transparent;
+    box-shadow: var(--ombre-carte);
+    transition: transform var(--transition-douce), box-shadow var(--transition-douce), border-color var(--transition-douce);
+}
+
+.page-disney .carte-film:hover,
+.page-disney .carte-film:focus-visible {
+    transform: translateY(-10px);
+    border-color: var(--theme-a);
+    box-shadow: 0 20px 40px rgba(13, 37, 99, .3);
+    outline: none;
+}
+
+.page-disney .figure-film {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--theme-fond), var(--theme-b));
+}
+
+.page-disney .poster-secours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--theme-a);
+    opacity: .9;
+}
+
+.page-disney .figure-film img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: #ffffff;
+    font-size: .8rem;
+    transition: transform .5s ease;
+}
+
+/* Cadrage des affiches sur les personnages */
+.page-disney img[src$="film-roi-lion.jpg"] { object-position: center 95%; }
+.page-disney img[src$="film-reine-neiges.jpg"] { object-position: center 18%; }
+.page-disney img[src$="film-toy-story.jpg"] { object-position: center 30%; }
+
+.page-disney .carte-film:hover .figure-film img {
+    transform: scale(1.08) rotate(.6deg);
+}
+
+.page-disney .infos-film {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #ffffff;
+    background: linear-gradient(to top, rgba(4, 10, 28, .93) 12%, rgba(4, 10, 28, .3) 62%, transparent);
+}
+
+.page-disney .nombre-figures {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, .16);
+    border: 1px solid var(--theme-a);
+    color: var(--theme-a);
+    font-size: .74rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--rayon-pilule);
+    margin-bottom: 10px;
+}
+
+.page-disney .infos-film h3 {
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.page-disney .resume-film {
+    font-size: .86rem;
+    color: #dbe6ff;
+    margin-bottom: 10px;
+}
+
+.page-disney .lien-decouvrir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--theme-a);
+    transition: gap var(--transition-douce);
+}
+
+.page-disney .carte-film:hover .lien-decouvrir {
+    gap: 14px;
+}
+
+/* Mise en avant de l'affiche du film ciblé (:target + :has) */
+.page-disney:has(#roi-lion:target) .carte-film[href="#roi-lion"],
+.page-disney:has(#reine-neiges:target) .carte-film[href="#reine-neiges"],
+.page-disney:has(#toy-story:target) .carte-film[href="#toy-story"] {
+    border-color: var(--couleur-secondaire);
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, .35), var(--ombre-forte);
+}
+
+/* État actif de la barre d'ancres, sans JavaScript */
+.page-disney:has(#films:target) .nav-ancres a[href="#films"],
+.page-disney:has(#catalogue:target) .nav-ancres a[href="#catalogue"],
+.page-disney:has(#roi-lion:target) .nav-ancres a[href="#catalogue"],
+.page-disney:has(#reine-neiges:target) .nav-ancres a[href="#catalogue"],
+.page-disney:has(#toy-story:target) .nav-ancres a[href="#catalogue"],
+.page-disney:has(#nouveautes:target) .nav-ancres a[href="#nouveautes"],
+.page-disney:has(#editions-limitees:target) .nav-ancres a[href="#editions-limitees"],
+.page-disney:has(#packs:target) .nav-ancres a[href="#packs"],
+.page-disney:has(#guide-tailles:target) .nav-ancres a[href="#guide-tailles"] {
+    background-color: var(--couleur-secondaire);
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+}
+
+/* B4. Layout 3 colonnes --------------------------------------------------- */
+.page-disney .section-boutique {
+    padding: 46px 0 80px;
+}
+
+.page-disney .zone-boutique {
+    position: relative;
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr) 268px;
+    grid-template-areas: "prix catalogue categories";
+    gap: 26px;
+    align-items: start;
+}
+
+.page-disney .filtre-prix { grid-area: prix; }
+.page-disney .catalogue-produits { grid-area: catalogue; }
+.page-disney .filtre-categories { grid-area: categories; }
+
+/* Ancres de film : hors flux, mais ciblées par la navigation */
+.page-disney .ancre-film {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    scroll-margin-top: calc(var(--hauteur-entete) + 24px);
+}
+
+.page-disney .catalogue-produits,
+.page-disney .section-films,
+.page-disney .section-nouveautes,
+.page-disney .section-editions,
+.page-disney .section-packs,
+.page-disney .section-guide {
+    scroll-margin-top: calc(var(--hauteur-entete) + 24px);
+}
+
+/* B5. Asides de filtres --------------------------------------------------- */
+.page-disney .filtre-prix,
+.page-disney .filtre-categories {
+    position: sticky;
+    top: calc(var(--hauteur-entete) + 16px);
+    max-height: calc(100vh - var(--hauteur-entete) - 40px);
+    overflow-y: auto;
+    background-color: var(--surface);
+    border: var(--bordure-fine);
+    border-top: 4px solid var(--theme-a, var(--couleur-secondaire));
+    border-radius: var(--rayon-carte);
+    box-shadow: var(--ombre-douce);
+    padding: 20px;
+    transition: border-color var(--transition-douce);
+}
+
+.page-disney .titre-aside {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.1rem;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--couleur-glace);
+}
+
+.page-disney .titre-aside i {
+    color: var(--couleur-accent);
+}
+
+.page-disney .groupe-filtre {
+    margin-bottom: 22px;
+}
+
+.page-disney .sous-titre-aside {
+    font-family: var(--police-texte);
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--encre-douce);
+    margin-bottom: 10px;
+}
+
+.page-disney .etiquette-champ {
+    display: block;
+    font-size: .8rem;
+    color: var(--encre-douce);
+    margin-bottom: 5px;
+}
+
+.page-disney .ligne-recherche {
+    display: flex;
+    gap: 8px;
+}
+
+.page-disney input[type="text"],
+.page-disney input[type="number"],
+.page-disney select {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--encre);
+    background-color: var(--blanc-casse);
+    border: 1px solid rgba(11, 29, 81, .18);
+    border-radius: var(--rayon-petit);
+    transition: border-color var(--transition-douce), box-shadow var(--transition-douce);
+}
+
+.page-disney input[type="text"]:focus,
+.page-disney input[type="number"]:focus,
+.page-disney select:focus {
+    outline: none;
+    border-color: var(--couleur-accent);
+    box-shadow: 0 0 0 3px rgba(28, 78, 216, .18);
+}
+
+.page-disney .btn-loupe {
+    flex-shrink: 0;
+    width: 44px;
+    border: none;
+    border-radius: var(--rayon-petit);
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease;
+}
+
+.page-disney .btn-loupe:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+}
+
+.page-disney .ligne-prix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.page-disney .btn-appliquer {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: none;
+    border-radius: var(--rayon-pilule);
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .btn-appliquer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(245, 197, 66, .4);
+}
+
+.page-disney .aide-filtre {
+    margin-top: 8px;
+    font-size: .76rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .liste-fourchettes,
+.page-disney .liste-categories {
+    display: grid;
+    gap: 8px;
+}
+
+.page-disney .btn-fourchette,
+.page-disney .btn-categorie {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--couleur-principale);
+    background-color: var(--blanc-casse);
+    border: 1px solid rgba(11, 29, 81, .14);
+    border-radius: var(--rayon-pilule);
+    cursor: pointer;
+    transition: background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.page-disney .btn-fourchette:hover,
+.page-disney .btn-categorie:hover {
+    transform: translateY(-2px);
+    border-color: var(--couleur-accent);
+    box-shadow: var(--ombre-douce);
+}
+
+.page-disney .btn-categorie i {
+    color: var(--couleur-accent);
+    width: 18px;
+    text-align: center;
+}
+
+.page-disney .compte-categorie {
+    margin-left: auto;
+    font-size: .74rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: var(--rayon-pilule);
+    background-color: var(--couleur-glace);
+    color: var(--couleur-principale);
+}
+
+/* Cases à cocher dessinées en CSS (pseudo-élément) */
+.page-disney .etiquette-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: .86rem;
+    cursor: pointer;
+}
+
+.page-disney .etiquette-option::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+    border: 2px solid rgba(11, 29, 81, .3);
+    border-radius: 6px;
+    background-color: var(--surface);
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.page-disney .btn-reinitialiser {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 1px dashed rgba(11, 29, 81, .3);
+    border-radius: var(--rayon-pilule);
+    background-color: transparent;
+    color: var(--couleur-principale);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.page-disney .btn-reinitialiser:hover {
+    background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+    color: #ffffff;
+}
+
+.page-disney .encart-aide,
+.page-disney .encart-livraison {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: var(--rayon-petit);
+    background: linear-gradient(160deg, var(--couleur-glace), #ffffff);
+    border: var(--bordure-fine);
+}
+
+.page-disney .encart-aide p {
+    font-size: .82rem;
+    color: var(--encre-douce);
+    margin-bottom: 6px;
+}
+
+.page-disney .ligne-contact a {
+    color: var(--couleur-accent);
+    font-weight: 600;
+}
+
+.page-disney .ligne-contact a:hover {
+    text-decoration: underline;
+}
+
+.page-disney .liste-univers {
+    display: grid;
+    gap: 8px;
+}
+
+.page-disney .lien-univers {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--theme-encre);
+    background-color: var(--theme-fond);
+    border-left: 4px solid var(--theme-a);
+    border-radius: var(--rayon-petit);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .lien-univers:hover {
+    transform: translateX(4px);
+    box-shadow: var(--ombre-douce);
+}
+
+.page-disney .lien-univers--tous {
+    color: var(--couleur-principale);
+    background-color: var(--couleur-glace);
+    border-left-color: var(--couleur-accent);
+}
+
+.page-disney .liste-avantages li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .82rem;
+    color: var(--encre-douce);
+    padding: 5px 0;
+}
+
+.page-disney .liste-avantages i {
+    color: var(--succes);
+}
+
+/* B6. Cartes produits ----------------------------------------------------- */
+.page-disney .catalogue-produits {
+    --theme-a: #f5c542;
+    --theme-b: #1c4ed8;
+    --theme-fond: #eef3fc;
+    counter-reset: produits;          /* compteur de résultats (CSS pur) */
+    background-color: rgba(255, 255, 255, .6);
+    border: var(--bordure-fine);
+    border-radius: var(--rayon-carte);
+    padding: 20px;
+    transition: background-color var(--transition-douce);
+}
+
+.page-disney .barre-outils {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--couleur-glace);
+}
+
+.page-disney .titre-catalogue h2 {
+    font-size: 1.6rem;
+}
+
+.page-disney .titre-catalogue p {
+    font-size: .85rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .outil-tri {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-disney .outil-tri label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--encre-douce);
+    white-space: nowrap;
+}
+
+.page-disney .outil-tri select {
+    min-width: 210px;
+    padding: 9px 12px;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+/* Bandeaux de thème (un seul affiché à la fois) */
+.page-disney .bandeau-film {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    border-radius: var(--rayon-carte);
+    background: linear-gradient(120deg, var(--theme-fond), #ffffff);
+    border-left: 6px solid var(--theme-a);
+    box-shadow: var(--ombre-douce);
+    animation: apparitionHaut .5s ease-out both;
+}
+
+.page-disney .bandeau-film--tous {
+    display: flex;
+    background: linear-gradient(120deg, #eef3fc, #ffffff);
+    border-left-color: var(--couleur-accent);
+}
+
+.page-disney .texte-bandeau h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    color: var(--theme-encre, var(--couleur-principale));
+}
+
+.page-disney .texte-bandeau h3 i {
+    color: var(--theme-b);
+}
+
+.page-disney .texte-bandeau p {
+    font-size: .86rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .actions-bandeau {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.page-disney .btn-bandeau {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--theme-b), var(--couleur-principale));
+    border-radius: var(--rayon-pilule);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .btn-bandeau:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ombre-carte);
+}
+
+.page-disney .btn-bandeau--discret {
+    background: transparent;
+    color: var(--theme-encre, var(--couleur-principale));
+    border: 1px solid var(--theme-b);
+}
+
+.page-disney .grille-produits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.page-disney .carte-produit {
+    --film-a: #f5c542;
+    --film-b: #1c4ed8;
+    --film-fond: #eef3fc;
+    --rang-nouveau: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: var(--bordure-fine);
+    border-top: 4px solid var(--film-a);
+    border-radius: var(--rayon-carte);
+    overflow: hidden;
+    box-shadow: var(--ombre-douce);
+    counter-increment: produits;      /* alimente le compteur de résultats */
+    transition: transform var(--transition-douce), box-shadow var(--transition-douce), border-color var(--transition-douce);
+}
+
+.page-disney .carte-produit[data-film="roi-lion"] {
+    --film-a: #f0b429; --film-b: #b45309; --film-fond: #fff7e6; --rang-film: 1;
+}
+
+.page-disney .carte-produit[data-film="reine-neiges"] {
+    --film-a: #38bdf8; --film-b: #1d4ed8; --film-fond: #eff8ff; --rang-film: 2;
+}
+
+.page-disney .carte-produit[data-film="toy-story"] {
+    --film-a: #facc15; --film-b: #7c3aed; --film-fond: #f6f1ff; --rang-film: 3;
+}
+
+.page-disney .carte-produit[data-nouveaute="oui"] {
+    --rang-nouveau: 0;
+}
+
+.page-disney .carte-produit:hover,
+.page-disney .carte-produit:focus-within {
+    transform: translateY(-8px);
+    border-color: var(--film-a);
+    box-shadow: 0 18px 36px rgba(11, 29, 81, .18);
+}
+
+.page-disney .zone-image {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--film-fond), #ffffff);
+}
+
+.page-disney .visuel-secours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 16%;
+    color: var(--film-b);
+    opacity: .3;
+}
+
+.page-disney .zone-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: .74rem;
+    color: var(--film-b);
+    transition: transform .45s ease;
+}
+
+.page-disney .carte-produit:hover .zone-image img {
+    transform: scale(1.07);
+}
+
+.page-disney .badge-produit {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    padding: 4px 11px;
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: #ffffff;
+    background-color: var(--couleur-principale);
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .badge-or {
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+}
+
+.page-disney .badge-nouveau { background-color: var(--info); }
+.page-disney .badge-promo { background-color: var(--danger); }
+.page-disney .badge-limite { background: linear-gradient(135deg, #7c3aed, #b45309); }
+.page-disney .badge-epuise { background-color: #64748b; }
+
+.page-disney .badge-categorie {
+    position: absolute;
+    z-index: 2;
+    bottom: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--film-b);
+    background-color: rgba(255, 255, 255, .92);
+    border: 1px solid var(--film-a);
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .contenu-produit {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.page-disney .etiquette-film {
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--film-b);
+    margin-bottom: 5px;
+}
+
+.page-disney .contenu-produit h4 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.page-disney .description-produit {
+    flex: 1;
+    font-size: .84rem;
+    color: var(--encre-douce);
+    margin-bottom: 12px;
+}
+
+.page-disney .meta-produit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .72rem;
+    margin-bottom: 12px;
+}
+
+.page-disney .pastille-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.page-disney .stock-ok { color: var(--succes); }
+.page-disney .stock-rare { color: var(--attention); }
+.page-disney .stock-epuise { color: var(--danger); }
+
+.page-disney .reference {
+    color: #94a3b8;
+    letter-spacing: .5px;
+}
+
+.page-disney .bas-produit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--couleur-glace);
+}
+
+.page-disney .bloc-prix {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.page-disney .prix-produit {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--couleur-principale);
+}
+
+.page-disney .devise {
+    font-size: .82rem;
+    color: var(--film-b);
+}
+
+.page-disney .prix-ancien {
+    font-size: .82rem;
+    color: #94a3b8;
+}
+
+.page-disney .actions-produit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-disney .btn-favori,
+.page-disney .btn-panier {
+    border: none;
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .btn-favori {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--couleur-glace);
+    color: var(--couleur-principale);
+}
+
+.page-disney .btn-favori:hover,
+.page-disney .btn-favori[aria-pressed="true"] {
+    background-color: #ffe4e6;
+    color: var(--danger);
+    transform: scale(1.1) rotate(-6deg);
+}
+
+.page-disney .btn-panier {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .btn-panier:hover {
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(245, 197, 66, .35);
+}
+
+.page-disney .btn-panier:active {
+    transform: translateY(0) scale(.97);
+}
+
+.page-disney .btn-panier:disabled {
+    background: #e2e8f4;
+    color: #7c8aa5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.page-disney .carte-produit[data-stock="epuise"] .zone-image img,
+.page-disney .carte-produit[data-stock="epuise"] .visuel-secours {
+    filter: grayscale(.85);
+    opacity: .55;
+}
+
+/* Barre de résultats */
+.page-disney .barre-resultats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: var(--rayon-carte);
+    background: linear-gradient(120deg, var(--theme-fond), #ffffff);
+    border: 1px dashed var(--theme-a);
+}
+
+.page-disney .compte-resultats {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: .88rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .nombre-resultats::after {
+    content: counter(produits);       /* nombre de cartes réellement affichées */
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--couleur-principale);
+}
+
+.page-disney .aide-resultats {
+    flex: 1;
+    min-width: 200px;
+    font-size: .78rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .aide-resultats i {
+    color: var(--info);
+    margin-right: 6px;
+}
+
+.page-disney .lien-tous-produits {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+    border-radius: var(--rayon-pilule);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .lien-tous-produits:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ombre-carte);
+}
+
+/* B7. FILTRAGE 100 % CSS -------------------------------------------------- */
+/* a) Catégories (aside droite) */
+.page-disney #cat-figurines:checked ~ .catalogue-produits .carte-produit:not([data-categorie="figurine"]),
+.page-disney #cat-bracelets:checked ~ .catalogue-produits .carte-produit:not([data-categorie="bracelet"]),
+.page-disney #cat-capuches:checked ~ .catalogue-produits .carte-produit:not([data-categorie="capuche"]),
+.page-disney #cat-mugs:checked ~ .catalogue-produits .carte-produit:not([data-categorie="mug"]),
+.page-disney #cat-portecles:checked ~ .catalogue-produits .carte-produit:not([data-categorie="porte-cles"]),
+.page-disney #cat-peluches:checked ~ .catalogue-produits .carte-produit:not([data-categorie="peluche"]),
+.page-disney #cat-posters:checked ~ .catalogue-produits .carte-produit:not([data-categorie="poster"]),
+.page-disney #cat-sacs:checked ~ .catalogue-produits .carte-produit:not([data-categorie="sac"]) {
+    display: none;
+}
+
+/* b) Fourchettes de prix (aside gauche) */
+.page-disney #prix-moins40:checked ~ .catalogue-produits .carte-produit:not([data-tranche="moins40"]),
+.page-disney #prix-40-70:checked ~ .catalogue-produits .carte-produit:not([data-tranche="40-70"]),
+.page-disney #prix-70-100:checked ~ .catalogue-produits .carte-produit:not([data-tranche="70-100"]),
+.page-disney #prix-plus100:checked ~ .catalogue-produits .carte-produit:not([data-tranche="plus100"]) {
+    display: none;
+}
+
+/* c) Options : stock et promotions */
+.page-disney #filtre-stock:checked ~ .catalogue-produits .carte-produit[data-stock="epuise"],
+.page-disney #filtre-promo:checked ~ .catalogue-produits .carte-produit:not([data-promo="oui"]) {
+    display: none;
+}
+
+/* d) Filtrage par film via :target */
+.page-disney #roi-lion:target ~ .catalogue-produits .carte-produit:not([data-film="roi-lion"]),
+.page-disney #reine-neiges:target ~ .catalogue-produits .carte-produit:not([data-film="reine-neiges"]),
+.page-disney #toy-story:target ~ .catalogue-produits .carte-produit:not([data-film="toy-story"]) {
+    display: none;
+}
+
+/* e) Étiquette active (état visuel des « boutons » de filtre) */
+.page-disney #cat-tous:checked ~ .filtre-categories label[for="cat-tous"],
+.page-disney #cat-figurines:checked ~ .filtre-categories label[for="cat-figurines"],
+.page-disney #cat-bracelets:checked ~ .filtre-categories label[for="cat-bracelets"],
+.page-disney #cat-capuches:checked ~ .filtre-categories label[for="cat-capuches"],
+.page-disney #cat-mugs:checked ~ .filtre-categories label[for="cat-mugs"],
+.page-disney #cat-portecles:checked ~ .filtre-categories label[for="cat-portecles"],
+.page-disney #cat-peluches:checked ~ .filtre-categories label[for="cat-peluches"],
+.page-disney #cat-posters:checked ~ .filtre-categories label[for="cat-posters"],
+.page-disney #cat-sacs:checked ~ .filtre-categories label[for="cat-sacs"],
+.page-disney #prix-tous:checked ~ .filtre-prix label[for="prix-tous"],
+.page-disney #prix-moins40:checked ~ .filtre-prix label[for="prix-moins40"],
+.page-disney #prix-40-70:checked ~ .filtre-prix label[for="prix-40-70"],
+.page-disney #prix-70-100:checked ~ .filtre-prix label[for="prix-70-100"],
+.page-disney #prix-plus100:checked ~ .filtre-prix label[for="prix-plus100"] {
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(28, 78, 216, .28);
+}
+
+.page-disney #cat-tous:checked ~ .filtre-categories label[for="cat-tous"] i,
+.page-disney #cat-figurines:checked ~ .filtre-categories label[for="cat-figurines"] i,
+.page-disney #cat-bracelets:checked ~ .filtre-categories label[for="cat-bracelets"] i,
+.page-disney #cat-capuches:checked ~ .filtre-categories label[for="cat-capuches"] i,
+.page-disney #cat-mugs:checked ~ .filtre-categories label[for="cat-mugs"] i,
+.page-disney #cat-portecles:checked ~ .filtre-categories label[for="cat-portecles"] i,
+.page-disney #cat-peluches:checked ~ .filtre-categories label[for="cat-peluches"] i,
+.page-disney #cat-posters:checked ~ .filtre-categories label[for="cat-posters"] i,
+.page-disney #cat-sacs:checked ~ .filtre-categories label[for="cat-sacs"] i {
+    color: var(--couleur-secondaire);
+}
+
+.page-disney #cat-tous:checked ~ .filtre-categories label[for="cat-tous"] .compte-categorie,
+.page-disney #cat-figurines:checked ~ .filtre-categories label[for="cat-figurines"] .compte-categorie,
+.page-disney #cat-bracelets:checked ~ .filtre-categories label[for="cat-bracelets"] .compte-categorie,
+.page-disney #cat-capuches:checked ~ .filtre-categories label[for="cat-capuches"] .compte-categorie,
+.page-disney #cat-mugs:checked ~ .filtre-categories label[for="cat-mugs"] .compte-categorie,
+.page-disney #cat-portecles:checked ~ .filtre-categories label[for="cat-portecles"] .compte-categorie,
+.page-disney #cat-peluches:checked ~ .filtre-categories label[for="cat-peluches"] .compte-categorie,
+.page-disney #cat-posters:checked ~ .filtre-categories label[for="cat-posters"] .compte-categorie,
+.page-disney #cat-sacs:checked ~ .filtre-categories label[for="cat-sacs"] .compte-categorie {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+}
+
+/* f) Focus clavier reporté sur l'étiquette visible */
+.page-disney #cat-tous:focus-visible ~ .filtre-categories label[for="cat-tous"],
+.page-disney #cat-figurines:focus-visible ~ .filtre-categories label[for="cat-figurines"],
+.page-disney #cat-bracelets:focus-visible ~ .filtre-categories label[for="cat-bracelets"],
+.page-disney #cat-capuches:focus-visible ~ .filtre-categories label[for="cat-capuches"],
+.page-disney #cat-mugs:focus-visible ~ .filtre-categories label[for="cat-mugs"],
+.page-disney #cat-portecles:focus-visible ~ .filtre-categories label[for="cat-portecles"],
+.page-disney #cat-peluches:focus-visible ~ .filtre-categories label[for="cat-peluches"],
+.page-disney #cat-posters:focus-visible ~ .filtre-categories label[for="cat-posters"],
+.page-disney #cat-sacs:focus-visible ~ .filtre-categories label[for="cat-sacs"],
+.page-disney #prix-tous:focus-visible ~ .filtre-prix label[for="prix-tous"],
+.page-disney #prix-moins40:focus-visible ~ .filtre-prix label[for="prix-moins40"],
+.page-disney #prix-40-70:focus-visible ~ .filtre-prix label[for="prix-40-70"],
+.page-disney #prix-70-100:focus-visible ~ .filtre-prix label[for="prix-70-100"],
+.page-disney #prix-plus100:focus-visible ~ .filtre-prix label[for="prix-plus100"],
+.page-disney #filtre-stock:focus-visible ~ .filtre-prix label[for="filtre-stock"],
+.page-disney #filtre-promo:focus-visible ~ .filtre-prix label[for="filtre-promo"] {
+    outline: 3px solid var(--couleur-secondaire);
+    outline-offset: 3px;
+}
+
+/* g) Cases à cocher cochées */
+.page-disney #filtre-stock:checked ~ .filtre-prix label[for="filtre-stock"]::before,
+.page-disney #filtre-promo:checked ~ .filtre-prix label[for="filtre-promo"]::before {
+    content: "✓";
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-nuit);
+}
+
+/* h) Bandeau visible selon le film ciblé */
+.page-disney #roi-lion:target ~ .catalogue-produits .bandeau-film--tous,
+.page-disney #reine-neiges:target ~ .catalogue-produits .bandeau-film--tous,
+.page-disney #toy-story:target ~ .catalogue-produits .bandeau-film--tous {
+    display: none;
+}
+
+.page-disney #roi-lion:target ~ .catalogue-produits .bandeau-film--roi-lion,
+.page-disney #reine-neiges:target ~ .catalogue-produits .bandeau-film--reine-neiges,
+.page-disney #toy-story:target ~ .catalogue-produits .bandeau-film--toy-story {
+    display: flex;
+}
+
+/* i) Thème visuel du film appliqué au catalogue et aux deux asides */
+.page-disney #roi-lion:target ~ .catalogue-produits,
+.page-disney #roi-lion:target ~ .filtre-prix,
+.page-disney #roi-lion:target ~ .filtre-categories {
+    --theme-a: #f0b429;
+    --theme-b: #b45309;
+    --theme-fond: #fff7e6;
+    --theme-encre: #3b1f0b;
+}
+
+.page-disney #reine-neiges:target ~ .catalogue-produits,
+.page-disney #reine-neiges:target ~ .filtre-prix,
+.page-disney #reine-neiges:target ~ .filtre-categories {
+    --theme-a: #38bdf8;
+    --theme-b: #1d4ed8;
+    --theme-fond: #eff8ff;
+    --theme-encre: #0c2a52;
+}
+
+.page-disney #toy-story:target ~ .catalogue-produits,
+.page-disney #toy-story:target ~ .filtre-prix,
+.page-disney #toy-story:target ~ .filtre-categories {
+    --theme-a: #facc15;
+    --theme-b: #7c3aed;
+    --theme-fond: #f6f1ff;
+    --theme-encre: #2e1065;
+}
+
+.page-disney #roi-lion:target ~ .catalogue-produits,
+.page-disney #reine-neiges:target ~ .catalogue-produits,
+.page-disney #toy-story:target ~ .catalogue-produits {
+    background-color: var(--theme-fond);
+    animation: pulsationCible .9s ease-out 1;
+}
+
+/* j) Tri en CSS pur : le <select> est lu grâce à :has(option:checked) */
+.page-disney .carte-produit[data-prix="20"] { --prix: 20; }
+.page-disney .carte-produit[data-prix="22"] { --prix: 22; }
+.page-disney .carte-produit[data-prix="24"] { --prix: 24; }
+.page-disney .carte-produit[data-prix="25"] { --prix: 25; }
+.page-disney .carte-produit[data-prix="28"] { --prix: 28; }
+.page-disney .carte-produit[data-prix="29"] { --prix: 29; }
+.page-disney .carte-produit[data-prix="30"] { --prix: 30; }
+.page-disney .carte-produit[data-prix="32"] { --prix: 32; }
+.page-disney .carte-produit[data-prix="35"] { --prix: 35; }
+.page-disney .carte-produit[data-prix="36"] { --prix: 36; }
+.page-disney .carte-produit[data-prix="38"] { --prix: 38; }
+.page-disney .carte-produit[data-prix="48"] { --prix: 48; }
+.page-disney .carte-produit[data-prix="50"] { --prix: 50; }
+.page-disney .carte-produit[data-prix="55"] { --prix: 55; }
+.page-disney .carte-produit[data-prix="65"] { --prix: 65; }
+.page-disney .carte-produit[data-prix="68"] { --prix: 68; }
+.page-disney .carte-produit[data-prix="70"] { --prix: 70; }
+.page-disney .carte-produit[data-prix="75"] { --prix: 75; }
+.page-disney .carte-produit[data-prix="78"] { --prix: 78; }
+.page-disney .carte-produit[data-prix="80"] { --prix: 80; }
+.page-disney .carte-produit[data-prix="85"] { --prix: 85; }
+.page-disney .carte-produit[data-prix="98"] { --prix: 98; }
+.page-disney .carte-produit[data-prix="110"] { --prix: 110; }
+.page-disney .carte-produit[data-prix="115"] { --prix: 115; }
+.page-disney .carte-produit[data-prix="120"] { --prix: 120; }
+
+.page-disney:has(#tri-produits option[value="prix-asc"]:checked) .grille-produits .carte-produit {
+    order: var(--prix);
+}
+
+.page-disney:has(#tri-produits option[value="prix-desc"]:checked) .grille-produits .carte-produit {
+    order: calc(200 - var(--prix));
+}
+
+.page-disney:has(#tri-produits option[value="film"]:checked) .grille-produits .carte-produit {
+    order: calc(var(--rang-film) * 1000 + var(--prix));
+}
+
+.page-disney:has(#tri-produits option[value="nouveautes"]:checked) .grille-produits .carte-produit {
+    order: calc(var(--rang-nouveau) * 1000 + var(--prix));
+}
+
+/* B8. Nouveautés : rail scroll-snap -------------------------------------- */
+.page-disney .section-nouveautes {
+    padding: 70px 0;
+    background: linear-gradient(180deg, rgba(234, 240, 251, .8), rgba(247, 249, 255, 0));
+}
+
+.page-disney .rail-nouveautes {
+    display: flex;
+    gap: 20px;
+    padding: 6px 4px 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.page-disney .carte-nouveaute {
+    flex: 0 0 268px;
+    scroll-snap-align: start;
+    background-color: var(--surface);
+    border: var(--bordure-fine);
+    border-top: 4px solid var(--theme-a);
+    border-radius: var(--rayon-carte);
+    padding: 14px;
+    box-shadow: var(--ombre-douce);
+    transition: transform var(--transition-douce), box-shadow var(--transition-douce);
+}
+
+.page-disney .carte-nouveaute:hover {
+    transform: translateY(-8px) rotate(-.6deg);
+    box-shadow: var(--ombre-carte);
+}
+
+.page-disney .carte-nouveaute .zone-image {
+    height: 180px;
+    border-radius: var(--rayon-petit);
+    background: linear-gradient(160deg, var(--theme-fond), #ffffff);
+}
+
+.page-disney .carte-nouveaute .visuel-secours {
+    color: var(--theme-b);
+}
+
+.page-disney .carte-nouveaute h3 {
+    font-size: 1.02rem;
+    margin: 12px 0 4px;
+}
+
+.page-disney .film-nouveaute {
+    font-size: .74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--theme-b);
+}
+
+.page-disney .prix-nouveaute {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--couleur-principale);
+    margin: 6px 0 10px;
+}
+
+.page-disney .lien-nouveaute {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--theme-encre);
+    background-color: var(--theme-fond);
+    border: 1px solid var(--theme-a);
+    border-radius: var(--rayon-pilule);
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.page-disney .lien-nouveaute:hover {
+    background-color: var(--theme-b);
+    color: #ffffff;
+}
+
+/* B9. Éditions limitées --------------------------------------------------- */
+.page-disney .section-editions {
+    padding: 76px 0;
+    background: linear-gradient(135deg, #050d22 0%, #0d2563 55%, #241a5c 100%);
+}
+
+.page-disney .grille-editions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.page-disney .carte-edition {
+    background: linear-gradient(165deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(245, 197, 66, .35);
+    border-radius: 20px;
+    overflow: hidden;
+    color: #dbe6ff;
+    transition: transform var(--transition-douce), box-shadow var(--transition-douce), border-color var(--transition-douce);
+}
+
+.page-disney .carte-edition:hover {
+    transform: translateY(-10px);
+    border-color: var(--theme-a);
+    box-shadow: 0 24px 46px rgba(0, 0, 0, .45);
+}
+
+.page-disney .figure-edition {
+    position: relative;
+    height: 230px;
+    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .18), rgba(5, 13, 34, .8));
+}
+
+.page-disney .figure-edition .visuel-secours {
+    color: var(--theme-a);
+    opacity: .6;
+    padding: 14%;
+}
+
+.page-disney .figure-edition img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: .76rem;
+    color: #ffffff;
+}
+
+.page-disney .numero-edition {
+    position: absolute;
+    z-index: 2;
+    bottom: 12px;
+    left: 12px;
+    padding: 5px 14px;
+    font-family: var(--police-titre);
+    font-size: .82rem;
+    color: var(--couleur-nuit);
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .corps-edition {
+    padding: 20px;
+}
+
+.page-disney .corps-edition h3 {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.page-disney .corps-edition p {
+    font-size: .86rem;
+    color: #c3d3f7;
+}
+
+.page-disney .atouts-collector {
+    margin: 14px 0;
+    display: grid;
+    gap: 6px;
+}
+
+.page-disney .atouts-collector li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .82rem;
+}
+
+.page-disney .atouts-collector i {
+    color: var(--theme-a);
+}
+
+.page-disney .bloc-stock {
+    height: 9px;
+    border-radius: var(--rayon-pilule);
+    background-color: rgba(255, 255, 255, .16);
+    overflow: hidden;
+}
+
+.page-disney .jauge-remplissage {
+    display: block;
+    height: 100%;
+    border-radius: var(--rayon-pilule);
+    background: linear-gradient(90deg, var(--couleur-secondaire), var(--danger));
+}
+
+.page-disney .jauge--8 { width: 8%; }
+.page-disney .jauge--12 { width: 12%; }
+.page-disney .jauge--28 { width: 28%; }
+
+.page-disney .texte-stock {
+    margin: 8px 0 12px;
+    font-size: .8rem;
+    color: var(--couleur-or-clair);
+}
+
+.page-disney .prix-edition {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.page-disney .btn-collector {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--rayon-pilule);
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.page-disney .btn-collector:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(245, 197, 66, .4);
+}
+
+/* B10. Packs cadeaux ------------------------------------------------------ */
+.page-disney .section-packs {
+    padding: 74px 0;
+}
+
+.page-disney .grille-packs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.page-disney .carte-pack {
+    position: relative;
+    padding: 26px 22px;
+    background: linear-gradient(165deg, var(--theme-fond), #ffffff);
+    border: 1px solid var(--theme-a);
+    border-radius: 20px;
+    box-shadow: var(--ombre-douce);
+    transition: transform var(--transition-douce), box-shadow var(--transition-douce);
+}
+
+.page-disney .carte-pack::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 22px;
+    width: 46px;
+    height: 8px;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(90deg, var(--theme-a), var(--theme-b));
+}
+
+.page-disney .carte-pack:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--ombre-carte);
+}
+
+.page-disney .etiquette-pack {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--theme-b);
+    margin-bottom: 8px;
+}
+
+.page-disney .carte-pack h3 {
+    font-size: 1.3rem;
+    color: var(--theme-encre);
+    margin-bottom: 14px;
+}
+
+.page-disney .contenu-pack {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.page-disney .contenu-pack li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .86rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .contenu-pack i {
+    color: var(--succes);
+}
+
+.page-disney .contenu-pack .fa-gift {
+    color: var(--theme-b);
+}
+
+.page-disney .prix-pack {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 1rem;
+    color: #94a3b8;
+}
+
+.page-disney .prix-pack strong {
+    font-family: var(--police-titre);
+    font-size: 1.7rem;
+    color: var(--couleur-principale);
+}
+
+.page-disney .economie-pack {
+    display: inline-block;
+    margin: 8px 0 16px;
+    padding: 4px 12px;
+    font-size: .76rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--succes);
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .btn-pack {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--rayon-pilule);
+    background: linear-gradient(135deg, var(--theme-b), var(--couleur-principale));
+    color: #ffffff;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.page-disney .btn-pack:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-or-clair));
+    color: var(--couleur-nuit);
+    box-shadow: 0 14px 26px rgba(245, 197, 66, .35);
+}
+
+/* B11. Guide des tailles -------------------------------------------------- */
+.page-disney .section-guide {
+    padding: 74px 0 84px;
+    background: linear-gradient(180deg, rgba(234, 240, 251, .7), rgba(247, 249, 255, 0));
+}
+
+.page-disney .grille-guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin-bottom: 26px;
+}
+
+.page-disney .bloc-tableau {
+    background-color: var(--surface);
+    border: var(--bordure-fine);
+    border-radius: var(--rayon-carte);
+    padding: 22px;
+    box-shadow: var(--ombre-douce);
+}
+
+.page-disney .bloc-tableau h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+
+.page-disney .bloc-tableau h3 i {
+    color: var(--couleur-accent);
+}
+
+.page-disney .zone-tableau {
+    overflow-x: auto;
+    border-radius: var(--rayon-petit);
+}
+
+.page-disney .tableau-guide {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+    font-size: .86rem;
+}
+
+.page-disney .tableau-guide caption {
+    caption-side: top;
+    text-align: left;
+    font-size: .78rem;
+    color: var(--encre-douce);
+    padding-bottom: 10px;
+}
+
+.page-disney .tableau-guide th,
+.page-disney .tableau-guide td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--couleur-glace);
+}
+
+.page-disney .tableau-guide thead th {
+    font-family: var(--police-texte);
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+}
+
+.page-disney .tableau-guide tbody th {
+    font-family: var(--police-titre);
+    color: var(--couleur-principale);
+}
+
+.page-disney .tableau-guide tbody tr:nth-child(even) {
+    background-color: var(--blanc-casse);
+}
+
+.page-disney .tableau-guide tbody tr {
+    transition: background-color .25s ease;
+}
+
+.page-disney .tableau-guide tbody tr:hover {
+    background-color: #fff6dd;
+}
+
+.page-disney .note-tableau {
+    margin-top: 12px;
+    font-size: .8rem;
+    color: var(--encre-douce);
+}
+
+.page-disney .bloc-etapes {
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-accent));
+    color: #ffffff;
+    border-radius: var(--rayon-carte);
+    padding: 26px;
+    box-shadow: var(--ombre-carte);
+}
+
+.page-disney .bloc-etapes h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.page-disney .bloc-etapes h3 i {
+    color: var(--couleur-secondaire);
+}
+
+.page-disney .etapes-commande {
+    list-style: decimal;
+    padding-left: 22px;
+    display: grid;
+    gap: 8px;
+}
+
+.page-disney .etapes-commande li {
+    font-size: .9rem;
+    color: #dbe6ff;
+}
+
+.page-disney .etapes-commande strong {
+    color: var(--couleur-or-clair);
+}
+
+/* B12. Scrollbars aux couleurs de la boutique ---------------------------- */
+.page-disney .filtre-prix,
+.page-disney .filtre-categories,
+.page-disney .rail-nouveautes,
+.page-disney .zone-tableau,
+.page-disney .nav-ancres ul {
+    scrollbar-width: thin;
+    scrollbar-color: var(--couleur-secondaire) rgba(11, 29, 81, .12);
+}
+
+.page-disney .filtre-prix::-webkit-scrollbar,
+.page-disney .filtre-categories::-webkit-scrollbar,
+.page-disney .rail-nouveautes::-webkit-scrollbar,
+.page-disney .zone-tableau::-webkit-scrollbar,
+.page-disney .nav-ancres ul::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.page-disney .filtre-prix::-webkit-scrollbar-track,
+.page-disney .filtre-categories::-webkit-scrollbar-track,
+.page-disney .rail-nouveautes::-webkit-scrollbar-track,
+.page-disney .zone-tableau::-webkit-scrollbar-track,
+.page-disney .nav-ancres ul::-webkit-scrollbar-track {
+    background-color: rgba(11, 29, 81, .1);
+    border-radius: var(--rayon-pilule);
+}
+
+.page-disney .filtre-prix::-webkit-scrollbar-thumb,
+.page-disney .filtre-categories::-webkit-scrollbar-thumb,
+.page-disney .rail-nouveautes::-webkit-scrollbar-thumb,
+.page-disney .zone-tableau::-webkit-scrollbar-thumb,
+.page-disney .nav-ancres ul::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--couleur-secondaire), var(--couleur-accent));
+    border-radius: var(--rayon-pilule);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.page-disney .rail-nouveautes::-webkit-scrollbar-thumb:hover,
+.page-disney .filtre-prix::-webkit-scrollbar-thumb:hover,
+.page-disney .filtre-categories::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--couleur-or-clair), var(--couleur-secondaire));
+    background-clip: padding-box;
+}
+
+/* B13. Responsive -------------------------------------------------------- */
+/* Photos produit : objet entier sur fond blanc */
+.page-disney img.photo-reelle { object-fit: contain; background: #fff; }
+.page-disney .apercu img.photo-reelle { padding-bottom: 26%; }
+
+/* Les colonnes peuvent rétrécir : les tableaux défilent */
+.page-disney .grille-guide > *,
+.page-disney .conteneur-banniere > * { min-width: 0; }
+
+/* Grand écran intermédiaire : les deux asides passent au-dessus, côte à côte */
+@media (max-width: 1200px) {
+    .page-disney .zone-boutique {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "prix categories"
+            "catalogue catalogue";
+    }
+
+    .page-disney .filtre-prix,
+    .page-disney .filtre-categories {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .page-disney .conteneur-banniere {
+        gap: 32px;
+    }
+
+    .page-disney .titre-principal {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .page-disney .conteneur-banniere {
+        grid-template-columns: 1fr;
+    }
+
+    .page-disney .grille-films,
+    .page-disney .grille-editions,
+    .page-disney .grille-packs,
+    .page-disney .grille-guide {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-disney .grille-produits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conteneur-footer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-disney .titre-principal {
+        font-size: 2.6rem;
+    }
+}
+
+/* Tablette */
+@media (max-width: 768px) {
+    :root {
+        --hauteur-entete: 162px;
+    }
+
+    .conteneur-entete {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 6px;
+        padding: 8px 0;
+    }
+
+    .menu-principal {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .liste-menu {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 6px 14px;
+    }
+
+    .liste-menu > li {
+        flex-shrink: 0;
+    }
+
+    .menu-principal a {
+        font-size: .84rem;
+    }
+
+    .page-disney .zone-boutique {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "prix"
+            "categories"
+            "catalogue";
+    }
+
+    .page-disney .grille-films,
+    .page-disney .grille-editions,
+    .page-disney .grille-packs,
+    .page-disney .grille-guide {
+        grid-template-columns: 1fr;
+    }
+
+    .page-disney .barre-outils {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-disney .outil-tri select {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .page-disney .banniere-disney {
+        padding: 60px 0 70px;
+    }
+
+    .page-disney .scene-apercu {
+        height: 320px;
+    }
+
+    .page-disney .titre-principal {
+        font-size: 2.2rem;
+    }
+
+    .entete-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .page-disney .bandeau-film {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        font-size: .95rem;
+    }
+
+    .menu-principal a {
+        font-size: .78rem;
+    }
+
+    .badge-panier,
+    .badge-favoris {
+        font-size: .68rem;
+    }
+
+    .page-disney .grille-produits {
+        grid-template-columns: 1fr;
+    }
+
+    .page-disney .titre-principal {
+        font-size: 1.9rem;
+        letter-spacing: 1px;
+    }
+
+    .page-disney .texte-banniere {
+        font-size: .95rem;
+    }
+
+    .page-disney .boutons-banniere .btn-primaire,
+    .page-disney .boutons-banniere .btn-secondaire {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .page-disney .stats-banniere li {
+        flex: 1 1 44%;
+    }
+
+    .page-disney .etiquette-apercu {
+        font-size: .74rem;
+        padding: 8px 4px;
+    }
+
+    .page-disney .scene-apercu {
+        height: 280px;
+    }
+
+    .page-disney .catalogue-produits,
+    .page-disney .filtre-prix,
+    .page-disney .filtre-categories {
+        padding: 16px;
+    }
+
+    .page-disney .ligne-prix {
+        grid-template-columns: 1fr;
+    }
+
+    .page-disney .figure-film {
+        height: 280px;
+    }
+
+    .page-disney .carte-nouveaute {
+        flex-basis: 82vw;
+    }
+
+    .page-disney .barre-resultats {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .conteneur-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .page-disney .chateau-decor {
+        width: 460px;
+        opacity: .35;
+    }
+}
+
+/* B14. Accessibilité & préférences --------------------------------------- */
+.page-disney a:focus-visible,
+.page-disney button:focus-visible,
+.page-disney label:focus-visible {
+    outline: 3px solid var(--couleur-secondaire);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}

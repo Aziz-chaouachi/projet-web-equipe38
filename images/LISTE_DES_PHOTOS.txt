@@ -1,0 +1,32 @@
+﻿Mettez chaque photo dans le dossier images, avec exactement ce nom (.jpg). Format carré conseillé.
+
+alien-peluche.jpg  :  Peluche Alien Ooooh de 25 cm : velours vert tendre, trois yeux brodés et antennes souples
+alien-portecle.jpg  :  Porte-clés Alien La Griffe : petit alien vert à trois yeux en résine souple
+anna-mug.jpg  :  Mug Anna et Elsa d'Arendelle 350 ml : décor château et roses stylisées
+buzz-capuche.jpg  :  Capuche Buzz Galaxie violette avec ailes spatiales amovibles et poignets verts
+buzz-figurine.jpg  :  Figurine Buzz l'Éclair de 20 cm : casque transparent et ailes déployables
+elsa-bracelet.jpg  :  Bracelet Elsa Flocon : perles bleu glace et pendentif flocon argenté
+elsa-capuche.jpg  :  Capuche Elsa Cristal bleu glace avec flocons brodés et doublure polaire
+elsa-figurine.jpg  :  Figurine Elsa Reine des Glaces : robe translucide effet cristal de 20 cm sur socle flocons
+elsa-sac.jpg  :  Sac Elsa Flocons en toile bleu nuit sérigraphiée flocons avec anses renforcées
+film-reine-neiges.jpg  :  Affiche du film La Reine des Neiges : montagnes de glace, flocons et aurores boréales
+film-roi-lion.jpg  :  Affiche du film Le Roi Lion : savane au coucher du soleil et silhouette de Simba
+film-toy-story.jpg  :  Affiche du film Toy Story : ciel bleu, fusée et jouets de la chambre d'Andy
+mufasa-figurine.jpg  :  Figurine Mufasa édition limitée de 22 cm : socle sculpté et finitions peintes à la main
+olaf-figurine.jpg  :  Figurine Olaf Joyeux articulée de 13 cm accompagnée de son petit nuage personnel
+olaf-peluche.jpg  :  Peluche Olaf Câlin de 30 cm en velours blanc avec nez carotte brodé
+olaf-portecle.jpg  :  Porte-clés Olaf Été : bonhomme de neige souriant en PVC souple de 6 cm
+reine-neiges-poster.jpg  :  Poster La Reine des Neiges Aurora 40 x 60 cm : aurores boréales et flocons argentés
+rex-mug.jpg  :  Mug Rex le Dinosaure 350 ml en céramique verte avec anse en queue de dinosaure
+roi-lion-mug.jpg  :  Mug Le Roi Lion Hakuna Matata 350 ml : silhouette de savane au coucher du soleil
+roi-lion-poster.jpg  :  Poster Le Roi Lion Savane 40 x 60 cm : coucher de soleil orange et acacia
+simba-bracelet.jpg  :  Bracelet Simba Crinière : perles d'ambre et médaillon lion plaqué or
+simba-capuche.jpg  :  Capuche Simba en polaire orange avec crinière dorée et oreilles de lion
+simba-figurine.jpg  :  Figurine Simba Royal : lionceau doré de 18 cm posé sur le Rocher des Lions
+simba-peluche.jpg  :  Peluche Simba Douceur de 28 cm : fourrure fauve et crinière brodée
+simba-sac.jpg  :  Sac Simba Toile Savane : toile sable, motif crinière et cordons façon cuir
+timon-pumbaa-portecle.jpg  :  Porte-clés duo Timon et Pumbaa en métal émaillé avec anneau acier inoxydable
+toystory-bracelet.jpg  :  Bracelet Toy Story Étoile : perles jaune et bleu ciel avec breloque étoile de shérif
+toystory-poster.jpg  :  Poster Toy Story Infini 40 x 60 cm : ciel bleu et fusée vers l'infini
+woody-figurine.jpg  :  Figurine Shérif Woody articulée de 21 cm avec chapeau de cowboy et étoile de shérif dorée
+woody-sac.jpg  :  Sac Woody Cowboy en toile jean avec étoile de shérif cousue et liseré motif vache

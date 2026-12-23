@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univers Disney — Figurines &amp; produits officiels | CineFigures</title>
+    <meta name="description" content="Boutique Disney CineFigures : figurines, bracelets, capuches, mugs, porte-clés, peluches, posters et sacs Le Roi Lion, La Reine des Neiges et Toy Story. Prix en dinars tunisiens (DT).">
+    <meta name="author" content="Soumayla Sidi Bechir — L2BC, ESEN La Manouba">
+    <meta name="theme-color" content="#0b1d51">
+
+    <!-- Polices Google Fonts : 2 maximum (Cinzel + Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Font Awesome : seule exception autorisée avec Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Feuille de style externe commune de l'équipe (partie Disney isolée et commentée) -->
+    <link rel="stylesheet" href="DISNEY.CSS">
+
+
+</head>
+
+<body class="page-disney">
+
+    <!-- ==========================================================
+         [IDÉE BONUS] Bibliothèque SVG interne (sprite)
+         Rôle : illustration de secours derrière chaque photo produit.
+         Tant que images/*.jpg n'est pas livré, la carte reste lisible.
+         ========================================================== -->
+    <svg class="sprite-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="gradOr" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd966"/>
+                <stop offset="1" stop-color="#f5c542"/>
+            </linearGradient>
+            <linearGradient id="gradNuit" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0d2563"/>
+                <stop offset="1" stop-color="#1c4ed8"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Silhouettes de catégories (couleur héritée du thème du film) -->
+        <symbol id="ico-figurine" viewBox="0 0 200 200">
+            <ellipse cx="100" cy="170" rx="58" ry="12" fill="currentColor" opacity=".25"/>
+            <rect x="62" y="150" width="76" height="14" rx="6" fill="currentColor" opacity=".45"/>
+            <path d="M100 44c16 0 28 12 28 27 0 10-5 18-12 23 14 7 24 22 24 40v16H60v-16c0-18 10-33 24-40-7-5-12-13-12-23 0-15 12-27 28-27z" fill="currentColor" opacity=".7"/>
+            <circle cx="89" cy="66" r="4" fill="#ffffff" opacity=".85"/>
+            <circle cx="111" cy="66" r="4" fill="#ffffff" opacity=".85"/>
+        </symbol>
+        <symbol id="ico-bracelet" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="10" opacity=".5"/>
+            <circle cx="100" cy="48" r="12" fill="currentColor" opacity=".85"/>
+            <circle cx="152" cy="100" r="9" fill="currentColor" opacity=".6"/>
+            <circle cx="48" cy="100" r="9" fill="currentColor" opacity=".6"/>
+            <path d="M100 132l7 14 15 2-11 11 3 15-14-8-14 8 3-15-11-11 15-2z" fill="currentColor" opacity=".9"/>
+        </symbol>
+        <symbol id="ico-capuche" viewBox="0 0 200 200">
+            <path d="M70 62c0-18 13-30 30-30s30 12 30 30l26 14c10 6 16 16 16 28v56H28v-56c0-12 6-22 16-28z" fill="currentColor" opacity=".6"/>
+            <path d="M78 62c0-13 10-22 22-22s22 9 22 22c0 12-10 20-22 20s-22-8-22-20z" fill="#ffffff" opacity=".35"/>
+            <rect x="76" y="120" width="48" height="26" rx="8" fill="#ffffff" opacity=".3"/>
+        </symbol>
+        <symbol id="ico-mug" viewBox="0 0 200 200">
+            <rect x="46" y="72" width="86" height="86" rx="14" fill="currentColor" opacity=".65"/>
+            <path d="M132 94h16a20 20 0 0 1 0 40h-16" fill="none" stroke="currentColor" stroke-width="10" opacity=".6"/>
+            <path d="M74 46c0 8 8 8 8 16M98 40c0 8 8 8 8 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+        </symbol>
+        <symbol id="ico-portecle" viewBox="0 0 200 200">
+            <circle cx="100" cy="48" r="22" fill="none" stroke="currentColor" stroke-width="9" opacity=".6"/>
+            <rect x="62" y="74" width="76" height="88" rx="18" fill="currentColor" opacity=".6"/>
+            <path d="M100 96l8 17 19 3-14 13 4 19-17-9-17 9 4-19-14-13 19-3z" fill="#ffffff" opacity=".55"/>
+        </symbol>
+        <symbol id="ico-peluche" viewBox="0 0 200 200">
+            <circle cx="62" cy="66" r="20" fill="currentColor" opacity=".55"/>
+            <circle cx="138" cy="66" r="20" fill="currentColor" opacity=".55"/>
+            <circle cx="100" cy="112" r="52" fill="currentColor" opacity=".7"/>
+            <ellipse cx="100" cy="132" rx="24" ry="18" fill="#ffffff" opacity=".4"/>
+            <circle cx="84" cy="100" r="5" fill="#ffffff" opacity=".9"/>
+            <circle cx="116" cy="100" r="5" fill="#ffffff" opacity=".9"/>
+        </symbol>
+        <symbol id="ico-poster" viewBox="0 0 200 200">
+            <rect x="40" y="34" width="120" height="132" rx="8" fill="currentColor" opacity=".5"/>
+            <rect x="52" y="46" width="96" height="108" rx="4" fill="#ffffff" opacity=".3"/>
+            <circle cx="118" cy="76" r="14" fill="currentColor" opacity=".8"/>
+            <path d="M52 154l30-40 22 26 18-20 26 34z" fill="currentColor" opacity=".75"/>
+        </symbol>
+        <symbol id="ico-sac" viewBox="0 0 200 200">
+            <path d="M56 76h88l12 88H44z" fill="currentColor" opacity=".6"/>
+            <path d="M80 76V60a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="9" opacity=".7"/>
+            <rect x="82" y="106" width="36" height="30" rx="6" fill="#ffffff" opacity=".35"/>
+        </symbol>
+
+        <!-- Décors de films (affiches de secours) -->
+        <symbol id="scene-savane" viewBox="0 0 400 300">
+            <circle cx="300" cy="86" r="46" fill="currentColor" opacity=".55"/>
+            <path d="M0 214c60-26 120-30 180-12s130 22 220-6v104H0z" fill="currentColor" opacity=".4"/>
+            <rect x="92" y="150" width="10" height="66" fill="currentColor" opacity=".8"/>
+            <ellipse cx="97" cy="146" rx="52" ry="16" fill="currentColor" opacity=".8"/>
+            <path d="M150 70c6-7 13-7 19 0M182 60c6-7 13-7 19 0" fill="none" stroke="currentColor" stroke-width="4" opacity=".7"/>
+            <path d="M0 252h400v48H0z" fill="currentColor" opacity=".55"/>
+        </symbol>
+        <symbol id="scene-glace" viewBox="0 0 400 300">
+            <path d="M0 300l110-152 70 92 60-72 160 132z" fill="currentColor" opacity=".42"/>
+            <path d="M110 148l34 46h-68z" fill="#ffffff" opacity=".5"/>
+            <g stroke="currentColor" stroke-width="5" opacity=".75">
+                <path d="M300 54v56M272 82h56M280 62l40 40M320 62l-40 40"/>
+            </g>
+            <circle cx="70" cy="60" r="6" fill="#ffffff" opacity=".6"/>
+            <circle cx="150" cy="40" r="4" fill="#ffffff" opacity=".5"/>
+            <circle cx="228" cy="70" r="5" fill="#ffffff" opacity=".55"/>
+        </symbol>
+        <symbol id="scene-espace" viewBox="0 0 400 300">
+            <circle cx="304" cy="88" r="42" fill="currentColor" opacity=".5"/>
+            <ellipse cx="304" cy="88" rx="70" ry="18" fill="none" stroke="currentColor" stroke-width="6" opacity=".6"/>
+            <path d="M120 210c0-42 18-72 34-88 16 16 34 46 34 88z" fill="currentColor" opacity=".7"/>
+            <path d="M154 210l-18 34h36z" fill="currentColor" opacity=".5"/>
+            <circle cx="154" cy="158" r="10" fill="#ffffff" opacity=".65"/>
+            <path d="M0 250h400v50H0z" fill="currentColor" opacity=".45"/>
+            <circle cx="60" cy="60" r="5" fill="#ffffff" opacity=".6"/>
+            <circle cx="210" cy="46" r="4" fill="#ffffff" opacity=".5"/>
+        </symbol>
+        <symbol id="scene-chateau" viewBox="0 0 600 220">
+            <path d="M120 220v-70h360v70z" fill="currentColor"/>
+            <rect x="150" y="110" width="34" height="42" fill="currentColor"/>
+            <path d="M146 110l21-38 21 38z" fill="currentColor"/>
+            <rect x="210" y="90" width="34" height="62" fill="currentColor"/>
+            <path d="M206 90l21-42 21 42z" fill="currentColor"/>
+            <rect x="280" y="60" width="44" height="92" fill="currentColor"/>
+            <path d="M274 60l28-50 28 50z" fill="currentColor"/>
+            <rect x="360" y="90" width="34" height="62" fill="currentColor"/>
+            <path d="M356 90l21-42 21 42z" fill="currentColor"/>
+            <rect x="420" y="110" width="34" height="42" fill="currentColor"/>
+            <path d="M416 110l21-38 21 38z" fill="currentColor"/>
+            <path d="M302 12V2h30l-8 6 8 6z" fill="currentColor"/>
+        </symbol>
+        <symbol id="ico-etoile" viewBox="0 0 24 24">
+            <path d="M12 1l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 17.5 5.5 20.9l1.3-7.2L1.5 8.6l7.3-1z" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <a class="lien-evitement" href="#catalogue">Aller directement au catalogue Disney</a>
+
+    <!-- ==========================================================
+         HEADER + NAV COMMUN (réutilisable à l'identique par l'équipe)
+         ========================================================== -->
+    <header class="entete-site" id="haut">
+        <div class="conteneur-entete">
+            <a class="logo-site" href="index.html">
+                <!-- Logo original CineFigures : bobine de film + château + étoile -->
+                <svg class="logo-svg" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="url(#gradNuit)" stroke="url(#gradOr)" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="16" fill="none" stroke="#f5c542" stroke-width="1" opacity=".45"/>
+                    <circle cx="7" cy="24" r="2.1" fill="#f5c542"/>
+                    <circle cx="41" cy="24" r="2.1" fill="#f5c542"/>
+                    <circle cx="24" cy="41" r="2.1" fill="#f5c542"/>
+                    <path d="M14 35v-9h20v9z" fill="url(#gradOr)"/>
+                    <path d="M17 26v-6h4v6zM23 26v-9h4v9zM29 26v-6h4v6z" fill="url(#gradOr)"/>
+                    <path d="M15 20l4-5 4 5zM21 17l4-6 4 6zM27 20l4-5 4 5z" fill="#ffd966"/>
+                    <path d="M24 5l1.5 3.2 3.5.5-2.5 2.4.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.5-2.4 3.5-.5z" fill="#ffffff"/>
+                </svg>
+                <span class="texte-logo">Cine<span class="logo-accent">Figures</span></span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Navigation principale du site">
+                <ul class="liste-menu">
+                    <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Accueil</a></li>
+                    <li><a href="disney.html" class="lien-actif" aria-current="page"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Produits</a></li>
+                    <li><a href="disney.html#films"><i class="fa-solid fa-film" aria-hidden="true"></i> Films</a></li>
+                    <li><a href="apropos.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> À propos</a></li>
+                    <li>
+                        <a href="favoris.html" class="lien-icone">
+                            <i class="fa-solid fa-heart" aria-hidden="true"></i> Favoris
+                            <span class="badge-favoris" id="compteur-favoris" data-compteur="0">0</span>
+                        </a>
+                    </li>
+                    <li><a href="contact.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a></li>
+                    <li>
+                        <a href="panier.html" class="lien-panier">
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Panier
+                            <span class="badge-panier" id="compteur-panier" data-compteur="0">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- [IDÉE BONUS] Barre d'ancres secondaire : état actif géré en CSS pur -->
+        <nav class="nav-ancres" aria-label="Sections de la page Disney">
+            <ul>
+                <li><a href="#films"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Collections</a></li>
+                <li><a href="#catalogue"><i class="fa-solid fa-store" aria-hidden="true"></i> Catalogue</a></li>
+                <li><a href="#nouveautes"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Nouveautés</a></li>
+                <li><a href="#editions-limitees"><i class="fa-solid fa-gem" aria-hidden="true"></i> Éditions limitées</a></li>
+                <li><a href="#packs"><i class="fa-solid fa-gift" aria-hidden="true"></i> Packs cadeaux</a></li>
+                <li><a href="#guide-tailles"><i class="fa-solid fa-ruler" aria-hidden="true"></i> Guide des tailles</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ==========================================================
+             BANNIÈRE + VITRINE D'APERCU (commutable en CSS pur)
+             ========================================================== -->
+        <section class="banniere-disney" aria-labelledby="titre-disney">
+            <div class="etoiles-decor" aria-hidden="true">
+                <span class="etoile etoile-1"></span>
+                <span class="etoile etoile-2"></span>
+                <span class="etoile etoile-3"></span>
+                <span class="etoile etoile-4"></span>
+                <span class="etoile etoile-5"></span>
+                <span class="etoile etoile-6"></span>
+            </div>
+            <svg class="chateau-decor" viewBox="0 0 600 220" aria-hidden="true">
+                <use href="#scene-chateau"></use>
+            </svg>
+
+            <div class="conteneur-banniere">
+                <div class="colonne-texte-banniere">
+                    <p class="badge-univers"><i class="fa-solid fa-star" aria-hidden="true"></i> Collection officielle 2026</p>
+                    <h1 class="titre-principal" id="titre-disney">Univers <span>Disney</span></h1>
+                    <p class="texte-banniere">
+                        Plongez dans la magie des grands classiques : <strong>27 produits officiels</strong>
+                        répartis sur 3 univers. Figurines de collection, bracelets, capuches, mugs,
+                        porte-clés, peluches, posters et sacs — <em>détails peints à la main</em>.
+                    </p>
+
+                    <blockquote class="citation-disney">
+                        <p>« Si vous pouvez le rêver, vous pouvez le faire. »</p>
+                        <p class="auteur-citation"><cite>Walt Disney</cite></p>
+                    </blockquote>
+
+                    <div class="boutons-banniere">
+                        <a class="btn-primaire" href="#films"><i class="fa-solid fa-film" aria-hidden="true"></i> Choisir un film</a>
+                        <a class="btn-secondaire" href="#catalogue"><i class="fa-solid fa-store" aria-hidden="true"></i> Voir le catalogue</a>
+                    </div>
+
+                    <ul class="stats-banniere">
+                        <li><strong>3</strong> univers</li>
+                        <li><strong>27</strong> produits</li>
+                        <li><strong>8</strong> catégories</li>
+                        <li><strong>48 h</strong> livraison</li>
+                    </ul>
+                </div>
+
+                <!-- [IDÉE BONUS] Sélecteur d'aperçu produit : 3 radios, zéro JavaScript -->
+                <div class="vitrine-apercu">
+                    <input type="radio" name="apercu" id="apercu-simba" value="simba" class="filtre-native" checked aria-label="Aperçu : figurine Simba Royal">
+                    <input type="radio" name="apercu" id="apercu-elsa" value="elsa" class="filtre-native" aria-label="Aperçu : figurine Elsa Reine des Glaces">
+                    <input type="radio" name="apercu" id="apercu-woody" value="woody" class="filtre-native" aria-label="Aperçu : figurine Shérif Woody">
+
+                    <div class="etiquettes-apercu">
+                        <label class="etiquette-apercu etiquette-savane" for="apercu-simba"><i class="fa-solid fa-crown" aria-hidden="true"></i> Simba</label>
+                        <label class="etiquette-apercu etiquette-glace" for="apercu-elsa"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Elsa</label>
+                        <label class="etiquette-apercu etiquette-jouet" for="apercu-woody"><i class="fa-solid fa-hat-cowboy" aria-hidden="true"></i> Woody</label>
+                    </div>
+
+                    <div class="scene-apercu">
+                        <figure class="apercu apercu--simba theme-roi-lion">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/simba-figurine.jpg" alt="Figurine Simba Royal : lionceau doré de 18 cm posé sur le Rocher des Lions" width="560" height="560">
+                            <figcaption>
+                                <span class="film-apercu">Le Roi Lion</span>
+                                <span class="nom-apercu">Figurine Simba Royal</span>
+                                <span class="prix-apercu">85 DT</span>
+                                <a class="lien-apercu" href="#roi-lion">Voir les 9 produits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </figcaption>
+                        </figure>
+                        <figure class="apercu apercu--elsa theme-reine-neiges">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/elsa-figurine.jpg" alt="Figurine Elsa Reine des Glaces : robe translucide effet cristal de 20 cm sur socle flocons" width="560" height="560">
+                            <figcaption>
+                                <span class="film-apercu">La Reine des Neiges</span>
+                                <span class="nom-apercu">Figurine Elsa Reine des Glaces</span>
+                                <span class="prix-apercu">110 DT</span>
+                                <a class="lien-apercu" href="#reine-neiges">Voir les 9 produits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </figcaption>
+                        </figure>
+                        <figure class="apercu apercu--woody theme-toy-story">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/woody-figurine.jpg" alt="Figurine Shérif Woody articulée de 21 cm avec chapeau de cowboy et étoile de shérif dorée" width="560" height="560">
+                            <figcaption>
+                                <span class="film-apercu">Toy Story</span>
+                                <span class="nom-apercu">Figurine Shérif Woody</span>
+                                <span class="prix-apercu">98 DT</span>
+                                <a class="lien-apercu" href="#toy-story">Voir les 9 produits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <p class="note-apercu"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Cliquez un nom pour changer l'aperçu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             COLLECTIONS PAR FILM (#films) — chaque carte active son thème
+             ========================================================== -->
+        <section class="section-films" id="films" aria-labelledby="titre-films">
+            <div class="conteneur">
+                <div class="entete-section">
+                    <p class="surtitre-section">Parcourir par univers</p>
+                    <h2 id="titre-films">Choisissez votre film Disney</h2>
+                    <p>Un clic sur une affiche : le catalogue passe aux couleurs du film et n'affiche que ses produits.</p>
+                </div>
+
+                <div class="grille-films">
+                    <a class="carte-film theme-roi-lion" href="#roi-lion">
+                        <figure class="figure-film">
+                            <svg class="poster-secours" viewBox="0 0 400 300" aria-hidden="true"><use href="#scene-savane"></use></svg>
+                            <img src="images/film-roi-lion.jpg" alt="Affiche du film Le Roi Lion : savane au coucher du soleil et silhouette de Simba" width="800" height="1000">
+                            <figcaption class="infos-film">
+                                <span class="nombre-figures">9 produits</span>
+                                <h3>Le Roi Lion</h3>
+                                <p class="resume-film">Savane, or et crinières : Simba, Mufasa, Timon &amp; Pumbaa.</p>
+                                <span class="lien-decouvrir">Explorer la collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </figcaption>
+                        </figure>
+                    </a>
+
+                    <a class="carte-film theme-reine-neiges" href="#reine-neiges">
+                        <figure class="figure-film">
+                            <svg class="poster-secours" viewBox="0 0 400 300" aria-hidden="true"><use href="#scene-glace"></use></svg>
+                            <img src="images/film-reine-neiges.jpg" alt="Affiche du film La Reine des Neiges : montagnes de glace, flocons et aurores boréales" width="800" height="1000">
+                            <figcaption class="infos-film">
+                                <span class="nombre-figures">9 produits</span>
+                                <h3>La Reine des Neiges</h3>
+                                <p class="resume-film">Bleu glace et flocons : Elsa, Anna et le joyeux Olaf.</p>
+                                <span class="lien-decouvrir">Explorer la collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </figcaption>
+                        </figure>
+                    </a>
+
+                    <a class="carte-film theme-toy-story" href="#toy-story">
+                        <figure class="figure-film">
+                            <svg class="poster-secours" viewBox="0 0 400 300" aria-hidden="true"><use href="#scene-espace"></use></svg>
+                            <img src="images/film-toy-story.jpg" alt="Affiche du film Toy Story : ciel bleu, fusée et jouets de la chambre d'Andy" width="800" height="1000">
+                            <figcaption class="infos-film">
+                                <span class="nombre-figures">9 produits</span>
+                                <h3>Toy Story</h3>
+                                <p class="resume-film">Ciel, jaune et violet : Woody, Buzz, Rex et l'Alien.</p>
+                                <span class="lien-decouvrir">Explorer la collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </figcaption>
+                        </figure>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             BOUTIQUE : GRID 3 COLONNES
+             aside gauche (prix) | catalogue | aside droite (catégories)
+             Le <form> englobe les filtres : le bouton « Réinitialiser »
+             (type="reset") fonctionne nativement, sans JavaScript.
+             ========================================================== -->
+        <section class="section-boutique" aria-labelledby="titre-boutique">
+            <div class="conteneur-large">
+                <div class="entete-section">
+                    <p class="surtitre-section">Boutique Disney</p>
+                    <h2 id="titre-boutique">Filtrez, trouvez, collectionnez</h2>
+                    <p>Prix à gauche, catégories à droite, produits au centre. Tous les filtres fonctionnent <strong>sans JavaScript</strong>.</p>
+                </div>
+
+                <form class="zone-boutique" id="form-filtres" action="#catalogue" method="get" onsubmit="return false">
+
+                    <!-- Ancres de film : pilotent le thème + le filtrage via :target -->
+                    <span class="ancre-film" id="roi-lion"></span>
+                    <span class="ancre-film" id="reine-neiges"></span>
+                    <span class="ancre-film" id="toy-story"></span>
+
+                    <!--
+                        Banque d'interrupteurs CSS (radios + cases à cocher).
+                        Placés en tête du formulaire pour que le sélecteur « ~ »
+                        atteigne le catalogue ; leurs <label> sont dans les <aside>.
+                    -->
+                    <input type="radio" name="categorie" id="cat-tous" value="tous" class="filtre-native" checked aria-label="Afficher toutes les catégories">
+                    <input type="radio" name="categorie" id="cat-figurines" value="figurine" class="filtre-native" aria-label="Afficher uniquement les figurines">
+                    <input type="radio" name="categorie" id="cat-bracelets" value="bracelet" class="filtre-native" aria-label="Afficher uniquement les bracelets">
+                    <input type="radio" name="categorie" id="cat-capuches" value="capuche" class="filtre-native" aria-label="Afficher uniquement les capuches">
+                    <input type="radio" name="categorie" id="cat-mugs" value="mug" class="filtre-native" aria-label="Afficher uniquement les mugs">
+                    <input type="radio" name="categorie" id="cat-portecles" value="portecles" class="filtre-native" aria-label="Afficher uniquement les porte-clés">
+                    <input type="radio" name="categorie" id="cat-peluches" value="peluche" class="filtre-native" aria-label="Afficher uniquement les peluches">
+                    <input type="radio" name="categorie" id="cat-posters" value="poster" class="filtre-native" aria-label="Afficher uniquement les posters">
+                    <input type="radio" name="categorie" id="cat-sacs" value="sac" class="filtre-native" aria-label="Afficher uniquement les sacs">
+
+                    <input type="radio" name="tranche" id="prix-tous" value="tous" class="filtre-native" checked aria-label="Toutes les tranches de prix">
+                    <input type="radio" name="tranche" id="prix-moins40" value="moins40" class="filtre-native" aria-label="Moins de 40 DT">
+                    <input type="radio" name="tranche" id="prix-40-70" value="40-70" class="filtre-native" aria-label="De 40 à 70 DT">
+                    <input type="radio" name="tranche" id="prix-70-100" value="70-100" class="filtre-native" aria-label="De 71 à 100 DT">
+                    <input type="radio" name="tranche" id="prix-plus100" value="plus100" class="filtre-native" aria-label="Plus de 100 DT">
+
+                    <input type="checkbox" id="filtre-stock" value="stock" class="filtre-native" aria-label="Masquer les produits épuisés">
+                    <input type="checkbox" id="filtre-promo" value="promo" class="filtre-native" aria-label="Afficher uniquement les promotions">
+
+                    <!-- ---------- ASIDE GAUCHE : recherche + prix ---------- -->
+                    <aside class="filtre-prix" aria-labelledby="titre-filtre-prix">
+                        <h2 class="titre-aside" id="titre-filtre-prix"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrer par prix</h2>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Recherche</h3>
+                            <label class="etiquette-champ" for="recherche-produit">Nom du produit ou du personnage</label>
+                            <div class="ligne-recherche">
+                                <input type="text" id="recherche-produit" name="recherche" list="suggestions-produits"
+                                       placeholder="Ex. Simba, Olaf, capuche…" autocomplete="off"
+                                       data-cible=".carte-produit">
+                                <button type="submit" class="btn-loupe" aria-label="Lancer la recherche">
+                                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <!-- [IDÉE BONUS] Suggestions natives HTML5 (datalist) -->
+                            <datalist id="suggestions-produits">
+                                <option value="Figurine Simba Royal"></option>
+                                <option value="Figurine Mufasa"></option>
+                                <option value="Figurine Elsa Reine des Glaces"></option>
+                                <option value="Figurine Olaf Joyeux"></option>
+                                <option value="Figurine Shérif Woody"></option>
+                                <option value="Figurine Buzz l'Éclair"></option>
+                                <option value="Bracelet Simba Crinière"></option>
+                                <option value="Capuche Elsa Cristal"></option>
+                                <option value="Mug Rex Dino"></option>
+                                <option value="Peluche Simba Douceur"></option>
+                                <option value="Poster Toy Story Infini"></option>
+                                <option value="Sac Woody Cowboy"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Tranche précise (en DT)</h3>
+                            <div class="ligne-prix">
+                                <p class="champ-prix">
+                                    <label class="etiquette-champ" for="prixMin">Prix minimum</label>
+                                    <input type="number" id="prixMin" name="prixMin" min="0" max="200" step="5" placeholder="50" data-filtre="min">
+                                </p>
+                                <p class="champ-prix">
+                                    <label class="etiquette-champ" for="prixMax">Prix maximum</label>
+                                    <input type="number" id="prixMax" name="prixMax" min="0" max="200" step="5" placeholder="70" data-filtre="max">
+                                </p>
+                            </div>
+                            <button type="submit" class="btn-appliquer">
+                                <i class="fa-solid fa-filter" aria-hidden="true"></i> Appliquer la tranche
+                            </button>
+                            <p class="aide-filtre">Exemple : entre <strong>50 DT</strong> et <strong>70 DT</strong>.</p>
+                        </div>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Fourchettes rapides</h3>
+                            <div class="liste-fourchettes">
+                                <label class="btn-fourchette" for="prix-tous">Tous les prix</label>
+                                <label class="btn-fourchette" for="prix-moins40">Moins de 40 DT</label>
+                                <label class="btn-fourchette" for="prix-40-70">40 – 70 DT</label>
+                                <label class="btn-fourchette" for="prix-70-100">71 – 100 DT</label>
+                                <label class="btn-fourchette" for="prix-plus100">Plus de 100 DT</label>
+                            </div>
+                        </div>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Options</h3>
+                            <label class="etiquette-option" for="filtre-stock">En stock uniquement</label>
+                            <label class="etiquette-option" for="filtre-promo">Promotions uniquement</label>
+                        </div>
+
+                        <button type="reset" class="btn-reinitialiser" id="reinitialiser">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Réinitialiser les filtres
+                        </button>
+
+                        <div class="encart-aide">
+                            <h3 class="sous-titre-aside">Besoin d'un conseil ?</h3>
+                            <p>Notre atelier vous répond du lundi au samedi.</p>
+                            <p class="ligne-contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:contact@cinefigures.tn">contact@cinefigures.tn</a></p>
+                            <p class="ligne-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+21671600000">+216 71 600 000</a></p>
+                        </div>
+                    </aside>
+
+                    <!-- ---------- ASIDE DROITE : catégories + univers ---------- -->
+                    <aside class="filtre-categories" aria-labelledby="titre-filtre-categories">
+                        <h2 class="titre-aside" id="titre-filtre-categories"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Choisir par catégorie</h2>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Rayons Disney</h3>
+                            <div class="liste-categories">
+                                <label class="btn-categorie" for="cat-tous"><i class="fa-solid fa-border-all" aria-hidden="true"></i> Tous <span class="compte-categorie">27</span></label>
+                                <label class="btn-categorie" for="cat-figurines"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurines <span class="compte-categorie">6</span></label>
+                                <label class="btn-categorie" for="cat-bracelets"><i class="fa-solid fa-ring" aria-hidden="true"></i> Bracelets <span class="compte-categorie">3</span></label>
+                                <label class="btn-categorie" for="cat-capuches"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Capuches <span class="compte-categorie">3</span></label>
+                                <label class="btn-categorie" for="cat-mugs"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Mugs <span class="compte-categorie">3</span></label>
+                                <label class="btn-categorie" for="cat-portecles"><i class="fa-solid fa-key" aria-hidden="true"></i> Porte-clés <span class="compte-categorie">3</span></label>
+                                <!-- [IDÉE BONUS] Trois nouveaux rayons -->
+                                <label class="btn-categorie" for="cat-peluches"><i class="fa-solid fa-paw" aria-hidden="true"></i> Peluches <span class="compte-categorie">3</span></label>
+                                <label class="btn-categorie" for="cat-posters"><i class="fa-solid fa-image" aria-hidden="true"></i> Posters <span class="compte-categorie">3</span></label>
+                                <label class="btn-categorie" for="cat-sacs"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Sacs <span class="compte-categorie">3</span></label>
+                            </div>
+                        </div>
+
+                        <div class="groupe-filtre">
+                            <h3 class="sous-titre-aside">Accès direct par film</h3>
+                            <ul class="liste-univers">
+                                <li><a class="lien-univers theme-roi-lion" href="#roi-lion"><i class="fa-solid fa-crown" aria-hidden="true"></i> Le Roi Lion</a></li>
+                                <li><a class="lien-univers theme-reine-neiges" href="#reine-neiges"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> La Reine des Neiges</a></li>
+                                <li><a class="lien-univers theme-toy-story" href="#toy-story"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Toy Story</a></li>
+                                <li><a class="lien-univers lien-univers--tous" href="#catalogue"><i class="fa-solid fa-border-all" aria-hidden="true"></i> Tous les univers</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="encart-livraison">
+                            <h3 class="sous-titre-aside">Livraison &amp; retrait</h3>
+                            <ul class="liste-avantages">
+                                <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Livraison Tunisie en 48 h</li>
+                                <li><i class="fa-solid fa-store" aria-hidden="true"></i> Retrait gratuit à l'ESEN</li>
+                                <li><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Produits officiels garantis</li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- ---------- CENTRE : catalogue produits ---------- -->
+                    <section class="catalogue-produits" id="catalogue" aria-labelledby="titre-catalogue">
+                        <div class="barre-outils">
+                            <div class="titre-catalogue">
+                                <h2 id="titre-catalogue">Nos produits Disney</h2>
+                                <p>Chaque photo correspond exactement au produit décrit.</p>
+                            </div>
+                            <div class="outil-tri">
+                                <label for="tri-produits"><i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i> Trier par</label>
+                                <select id="tri-produits" name="tri">
+                                    <option value="populaires" selected>Les plus populaires</option>
+                                    <option value="prix-asc">Prix : du moins cher au plus cher</option>
+                                    <option value="prix-desc">Prix : du plus cher au moins cher</option>
+                                    <option value="film">Univers (Roi Lion → Toy Story)</option>
+                                    <option value="nouveautes">Nouveautés d'abord</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Bandeaux de thème : un seul visible à la fois (CSS :target) -->
+                        <div class="bandeau-film bandeau-film--tous">
+                            <div class="texte-bandeau">
+                                <h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Tous les univers Disney</h3>
+                                <p>27 produits officiels, de <strong>20 DT</strong> à <strong>120 DT</strong>. Choisissez une affiche pour activer un thème.</p>
+                            </div>
+                            <a class="btn-bandeau" href="#films">Choisir un film <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+
+                        <div class="bandeau-film bandeau-film--roi-lion theme-roi-lion">
+                            <div class="texte-bandeau">
+                                <h3><i class="fa-solid fa-crown" aria-hidden="true"></i> Collection Le Roi Lion</h3>
+                                <p>Thème savane &amp; or — <strong>9 produits</strong> : Simba, Mufasa, Timon &amp; Pumbaa.</p>
+                            </div>
+                            <span class="actions-bandeau">
+                                <a class="btn-bandeau" href="#catalogue">Tous les produits</a>
+                                <a class="btn-bandeau btn-bandeau--discret" href="#films">Changer de film</a>
+                            </span>
+                        </div>
+
+                        <div class="bandeau-film bandeau-film--reine-neiges theme-reine-neiges">
+                            <div class="texte-bandeau">
+                                <h3><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Collection La Reine des Neiges</h3>
+                                <p>Thème bleu glace — <strong>9 produits</strong> : Elsa, Anna et Olaf.</p>
+                            </div>
+                            <span class="actions-bandeau">
+                                <a class="btn-bandeau" href="#catalogue">Tous les produits</a>
+                                <a class="btn-bandeau btn-bandeau--discret" href="#films">Changer de film</a>
+                            </span>
+                        </div>
+
+                        <div class="bandeau-film bandeau-film--toy-story theme-toy-story">
+                            <div class="texte-bandeau">
+                                <h3><i class="fa-solid fa-rocket" aria-hidden="true"></i> Collection Toy Story</h3>
+                                <p>Thème ciel, jaune &amp; violet — <strong>9 produits</strong> : Woody, Buzz, Rex, Alien.</p>
+                            </div>
+                            <span class="actions-bandeau">
+                                <a class="btn-bandeau" href="#catalogue">Tous les produits</a>
+                                <a class="btn-bandeau btn-bandeau--discret" href="#films">Changer de film</a>
+                            </span>
+                        </div>
+
+                        <div class="grille-produits">
+
+                            <!-- ===== LE ROI LION ===== -->
+                            <article class="carte-produit" data-id="rl-simba-figurine" data-film="roi-lion" data-categorie="figurine" data-prix="85" data-tranche="70-100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/simba-figurine.jpg" alt="Figurine Simba Royal : lionceau doré de 18 cm posé sur le Rocher des Lions" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-or">Populaire</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Figurine Simba Royal</h4>
+                                    <p class="description-produit">PVC 18 cm, pose iconique sur le Rocher des Lions, crinière peinte à la main.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-01</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">85 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-simba-figurine" aria-pressed="false" aria-label="Ajouter la figurine Simba Royal aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-simba-figurine" data-nom="Figurine Simba Royal" data-prix="85" data-image="images/simba-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- ===== LA REINE DES NEIGES ===== -->
+                            <article class="carte-produit" data-id="rn-elsa-figurine" data-film="reine-neiges" data-categorie="figurine" data-prix="110" data-tranche="plus100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/elsa-figurine.jpg" alt="Figurine Elsa Reine des Glaces : robe translucide effet cristal de 20 cm sur socle flocons" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-or">Collector</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Figurine Elsa Reine des Glaces</h4>
+                                    <p class="description-produit">Robe translucide effet cristal glacé (20 cm) et base en flocons scintillants.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-01</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">110 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-elsa-figurine" aria-pressed="false" aria-label="Ajouter la figurine Elsa aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-elsa-figurine" data-nom="Figurine Elsa Reine des Glaces" data-prix="110" data-image="images/elsa-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- ===== TOY STORY ===== -->
+                            <article class="carte-produit" data-id="ts-woody-figurine" data-film="toy-story" data-categorie="figurine" data-prix="98" data-tranche="70-100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/woody-figurine.jpg" alt="Figurine Shérif Woody articulée de 21 cm avec chapeau de cowboy et étoile de shérif dorée" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-or">Populaire</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Figurine Shérif Woody</h4>
+                                    <p class="description-produit">Articulée 21 cm, chapeau de cowboy cousu main et étoile de shérif dorée.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-01</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">98 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-woody-figurine" aria-pressed="false" aria-label="Ajouter la figurine Shérif Woody aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-woody-figurine" data-nom="Figurine Shérif Woody" data-prix="98" data-image="images/woody-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-buzz-figurine" data-film="toy-story" data-categorie="figurine" data-prix="120" data-tranche="plus100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/buzz-figurine.jpg" alt="Figurine Buzz l'Éclair de 20 cm : casque transparent et ailes déployables" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-or">Collector</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Figurine Buzz l'Éclair</h4>
+                                    <p class="description-produit">Ranger de l'espace 20 cm, casque transparent et ailes déployables.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-02</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">120 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-buzz-figurine" aria-pressed="false" aria-label="Ajouter la figurine Buzz l'Éclair aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-buzz-figurine" data-nom="Figurine Buzz l'Éclair" data-prix="120" data-image="images/buzz-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-mufasa-figurine" data-film="roi-lion" data-categorie="figurine" data-prix="115" data-tranche="plus100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/mufasa-figurine.jpg" alt="Figurine Mufasa édition limitée de 22 cm : socle sculpté et finitions peintes à la main" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-limite">Édition limitée</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Figurine Mufasa</h4>
+                                    <p class="description-produit">Édition limitée 22 cm, socle sculpté et finitions peintes à la main.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-rare"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Plus que 4 ex.</span> <span class="reference">Réf. RL-02</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">115 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-mufasa-figurine" aria-pressed="false" aria-label="Ajouter la figurine Mufasa aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-mufasa-figurine" data-nom="Figurine Mufasa" data-prix="115" data-image="images/mufasa-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-olaf-figurine" data-film="reine-neiges" data-categorie="figurine" data-prix="65" data-tranche="40-70" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                                    <img class="photo-reelle" src="images/olaf-figurine.jpg" alt="Figurine Olaf Joyeux articulée de 13 cm accompagnée de son petit nuage personnel" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit">Populaire</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-chess-king" aria-hidden="true"></i> Figurine</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Figurine Olaf Joyeux</h4>
+                                    <p class="description-produit">Bonhomme de neige articulé 13 cm, livré avec son petit nuage personnel.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-02</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">65 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-olaf-figurine" aria-pressed="false" aria-label="Ajouter la figurine Olaf Joyeux aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-olaf-figurine" data-nom="Figurine Olaf Joyeux" data-prix="65" data-image="images/olaf-figurine.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-simba-capuche" data-film="roi-lion" data-categorie="capuche" data-prix="65" data-tranche="40-70" data-stock="stock" data-promo="non" data-nouveaute="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-capuche"></use></svg>
+                                    <img class="photo-reelle" src="images/simba-capuche.jpg" alt="Capuche Simba en polaire orange avec crinière dorée et oreilles de lion" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-nouveau">Nouveau</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Capuche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Capuche Simba Roi</h4>
+                                    <p class="description-produit">Polaire doublée, crinière dorée et oreilles de lion. Tailles S à XL.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-04</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">65 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-simba-capuche" aria-pressed="false" aria-label="Ajouter la capuche Simba aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-simba-capuche" data-nom="Capuche Simba Roi" data-prix="65" data-image="images/simba-capuche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-olaf-peluche" data-film="reine-neiges" data-categorie="peluche" data-prix="50" data-tranche="40-70" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-peluche"></use></svg>
+                                    <img class="photo-reelle" src="images/olaf-peluche.jpg" alt="Peluche Olaf Câlin de 30 cm en velours blanc avec nez carotte brodé" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-paw" aria-hidden="true"></i> Peluche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Peluche Olaf Câlin</h4>
+                                    <p class="description-produit">Velours blanc 30 cm, nez carotte brodé et bras branchettes souples.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-07</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">50 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-olaf-peluche" aria-pressed="false" aria-label="Ajouter la peluche Olaf Câlin aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-olaf-peluche" data-nom="Peluche Olaf Câlin" data-prix="50" data-image="images/olaf-peluche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-simba-bracelet" data-film="roi-lion" data-categorie="bracelet" data-prix="25" data-tranche="moins40" data-stock="stock" data-promo="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-bracelet"></use></svg>
+                                    <img class="photo-reelle" src="images/simba-bracelet.jpg" alt="Bracelet Simba Crinière : perles d'ambre et médaillon lion plaqué or" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-promo">−22 %</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-ring" aria-hidden="true"></i> Bracelet</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Bracelet Simba Crinière</h4>
+                                    <p class="description-produit">Perles d'ambre véritable et médaillon lion plaqué or, cordon ajustable.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-03</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">25 <span class="devise">DT</span></strong> <del class="prix-ancien">32 DT</del></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-simba-bracelet" aria-pressed="false" aria-label="Ajouter le bracelet Simba aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-simba-bracelet" data-nom="Bracelet Simba Crinière" data-prix="25" data-image="images/simba-bracelet.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-rex-mug" data-film="toy-story" data-categorie="mug" data-prix="29" data-tranche="moins40" data-stock="stock" data-promo="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-mug"></use></svg>
+                                    <img class="photo-reelle" src="images/rex-mug.jpg" alt="Mug Rex le Dinosaure 350 ml en céramique verte avec anse en queue de dinosaure" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-promo">−19 %</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Mug</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Mug Rex Dino</h4>
+                                    <p class="description-produit">Céramique 350 ml, anse queue de dinosaure, passe au lave-vaisselle.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-05</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">29 <span class="devise">DT</span></strong> <del class="prix-ancien">36 DT</del></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-rex-mug" aria-pressed="false" aria-label="Ajouter le mug Rex Dino aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-rex-mug" data-nom="Mug Rex Dino" data-prix="29" data-image="images/rex-mug.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-elsa-capuche" data-film="reine-neiges" data-categorie="capuche" data-prix="68" data-tranche="40-70" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-capuche"></use></svg>
+                                    <img class="photo-reelle" src="images/elsa-capuche.jpg" alt="Capuche Elsa Cristal bleu glace avec flocons brodés et doublure polaire" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Capuche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Capuche Elsa Cristal</h4>
+                                    <p class="description-produit">Bleu glace, flocons brodés et doublure polaire très douce. S à XL.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-04</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">68 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-elsa-capuche" aria-pressed="false" aria-label="Ajouter la capuche Elsa Cristal aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-elsa-capuche" data-nom="Capuche Elsa Cristal" data-prix="68" data-image="images/elsa-capuche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-timon-pumbaa-portecle" data-film="roi-lion" data-categorie="porte-cles" data-prix="20" data-tranche="moins40" data-stock="stock" data-promo="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-portecle"></use></svg>
+                                    <img class="photo-reelle" src="images/timon-pumbaa-portecle.jpg" alt="Porte-clés duo Timon et Pumbaa en métal émaillé avec anneau acier inoxydable" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-promo">−29 %</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-key" aria-hidden="true"></i> Porte-clés</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Porte-clés Timon &amp; Pumbaa</h4>
+                                    <p class="description-produit">Duo Hakuna Matata en métal émaillé, anneau acier inoxydable.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-06</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">20 <span class="devise">DT</span></strong> <del class="prix-ancien">28 DT</del></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-timon-pumbaa-portecle" aria-pressed="false" aria-label="Ajouter le porte-clés Timon et Pumbaa aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-timon-pumbaa-portecle" data-nom="Porte-clés Timon &amp; Pumbaa" data-prix="20" data-image="images/timon-pumbaa-portecle.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-simba-peluche" data-film="roi-lion" data-categorie="peluche" data-prix="55" data-tranche="40-70" data-stock="stock" data-promo="non" data-nouveaute="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-peluche"></use></svg>
+                                    <img class="photo-reelle" src="images/simba-peluche.jpg" alt="Peluche Simba Douceur de 28 cm : fourrure fauve et crinière brodée" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-nouveau">Nouveau</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-paw" aria-hidden="true"></i> Peluche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Peluche Simba Douceur</h4>
+                                    <p class="description-produit">Fourrure fauve 28 cm, crinière brodée et yeux sécurisés pour les tout-petits.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-07</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">55 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-simba-peluche" aria-pressed="false" aria-label="Ajouter la peluche Simba Douceur aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-simba-peluche" data-nom="Peluche Simba Douceur" data-prix="55" data-image="images/simba-peluche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-elsa-bracelet" data-film="reine-neiges" data-categorie="bracelet" data-prix="28" data-tranche="moins40" data-stock="stock" data-promo="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-bracelet"></use></svg>
+                                    <img class="photo-reelle" src="images/elsa-bracelet.jpg" alt="Bracelet Elsa Flocon : perles bleu glace et pendentif flocon argenté" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-promo">−20 %</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-ring" aria-hidden="true"></i> Bracelet</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Bracelet Elsa Flocon</h4>
+                                    <p class="description-produit">Perles bleu glace, pendentif flocon argenté et fermoir aimanté sécurisé.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-03</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">28 <span class="devise">DT</span></strong> <del class="prix-ancien">35 DT</del></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-elsa-bracelet" aria-pressed="false" aria-label="Ajouter le bracelet Elsa Flocon aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-elsa-bracelet" data-nom="Bracelet Elsa Flocon" data-prix="28" data-image="images/elsa-bracelet.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-buzz-capuche" data-film="toy-story" data-categorie="capuche" data-prix="70" data-tranche="40-70" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-capuche"></use></svg>
+                                    <img class="photo-reelle" src="images/buzz-capuche.jpg" alt="Capuche Buzz Galaxie violette avec ailes spatiales amovibles et poignets verts" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Capuche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Capuche Buzz Galaxie</h4>
+                                    <p class="description-produit">Violet galaxie, ailes spatiales amovibles et poignets verts fluo.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-04</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">70 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-buzz-capuche" aria-pressed="false" aria-label="Ajouter la capuche Buzz Galaxie aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-buzz-capuche" data-nom="Capuche Buzz Galaxie" data-prix="70" data-image="images/buzz-capuche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-roi-lion-mug" data-film="roi-lion" data-categorie="mug" data-prix="30" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-mug"></use></svg>
+                                    <img class="photo-reelle" src="images/roi-lion-mug.jpg" alt="Mug Le Roi Lion Hakuna Matata 350 ml : silhouette de savane au coucher du soleil" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Mug</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Mug Hakuna Matata</h4>
+                                    <p class="description-produit">Céramique 350 ml, silhouette de savane au coucher du soleil.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-05</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">30 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-roi-lion-mug" aria-pressed="false" aria-label="Ajouter le mug Hakuna Matata aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-roi-lion-mug" data-nom="Mug Hakuna Matata" data-prix="30" data-image="images/roi-lion-mug.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-elsa-sac" data-film="reine-neiges" data-categorie="sac" data-prix="78" data-tranche="70-100" data-stock="stock" data-promo="non" data-nouveaute="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-sac"></use></svg>
+                                    <img class="photo-reelle" src="images/elsa-sac.jpg" alt="Sac Elsa Flocons en toile bleu nuit sérigraphiée flocons avec anses renforcées" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-nouveau">Nouveau</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Sac</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Sac Elsa Flocons</h4>
+                                    <p class="description-produit">Toile bleu nuit, flocons sérigraphiés et poche intérieure zippée.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-09</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">78 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-elsa-sac" aria-pressed="false" aria-label="Ajouter le sac Elsa Flocons aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-elsa-sac" data-nom="Sac Elsa Flocons" data-prix="78" data-image="images/elsa-sac.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-alien-portecle" data-film="toy-story" data-categorie="porte-cles" data-prix="20" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-portecle"></use></svg>
+                                    <img class="photo-reelle" src="images/alien-portecle.jpg" alt="Porte-clés Alien La Griffe : petit alien vert à trois yeux en résine souple" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-key" aria-hidden="true"></i> Porte-clés</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Porte-clés Alien La Griffe</h4>
+                                    <p class="description-produit">Alien à trois yeux en résine souple, anneau métal chromé.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-06</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">20 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-alien-portecle" aria-pressed="false" aria-label="Ajouter le porte-clés Alien aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-alien-portecle" data-nom="Porte-clés Alien La Griffe" data-prix="20" data-image="images/alien-portecle.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-anna-mug" data-film="reine-neiges" data-categorie="mug" data-prix="32" data-tranche="moins40" data-stock="stock" data-promo="non" data-nouveaute="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-mug"></use></svg>
+                                    <img class="photo-reelle" src="images/anna-mug.jpg" alt="Mug Anna et Elsa d'Arendelle 350 ml : décor château et roses stylisées" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-nouveau">Nouveau</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Mug</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Mug Anna &amp; Elsa</h4>
+                                    <p class="description-produit">Duo d'Arendelle 350 ml, décor château et roses stylisées.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-05</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">32 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-anna-mug" aria-pressed="false" aria-label="Ajouter le mug Anna et Elsa aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-anna-mug" data-nom="Mug Anna &amp; Elsa" data-prix="32" data-image="images/anna-mug.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-roi-lion-poster" data-film="roi-lion" data-categorie="poster" data-prix="35" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-poster"></use></svg>
+                                    <img class="photo-reelle" src="images/roi-lion-poster.jpg" alt="Poster Le Roi Lion Savane 40 x 60 cm : coucher de soleil orange et acacia" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-image" aria-hidden="true"></i> Poster</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Poster Savane Royale</h4>
+                                    <p class="description-produit">Affiche 40 × 60 cm, papier mat 200 g, coucher de soleil sur la savane.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-08</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">35 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-roi-lion-poster" aria-pressed="false" aria-label="Ajouter le poster Savane Royale aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-roi-lion-poster" data-nom="Poster Savane Royale" data-prix="35" data-image="images/roi-lion-poster.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rl-simba-sac" data-film="roi-lion" data-categorie="sac" data-prix="75" data-tranche="70-100" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-sac"></use></svg>
+                                    <img class="photo-reelle" src="images/simba-sac.jpg" alt="Sac Simba Toile Savane : toile sable, motif crinière et cordons façon cuir" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Sac</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Le Roi Lion</p>
+                                    <h4>Sac Simba Toile Savane</h4>
+                                    <p class="description-produit">Toile sable, motif crinière, cordons façon cuir et fond renforcé.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RL-09</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">75 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rl-simba-sac" aria-pressed="false" aria-label="Ajouter le sac Simba Toile Savane aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rl-simba-sac" data-nom="Sac Simba Toile Savane" data-prix="75" data-image="images/simba-sac.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-toystory-bracelet" data-film="toy-story" data-categorie="bracelet" data-prix="24" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-bracelet"></use></svg>
+                                    <img class="photo-reelle" src="images/toystory-bracelet.jpg" alt="Bracelet Toy Story Étoile : perles jaune et bleu ciel avec breloque étoile de shérif" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-ring" aria-hidden="true"></i> Bracelet</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Bracelet Toy Story Étoile</h4>
+                                    <p class="description-produit">Perles jaune et bleu ciel, breloque étoile de shérif émaillée.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-03</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">24 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-toystory-bracelet" aria-pressed="false" aria-label="Ajouter le bracelet Toy Story Étoile aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-toystory-bracelet" data-nom="Bracelet Toy Story Étoile" data-prix="24" data-image="images/toystory-bracelet.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-alien-peluche" data-film="toy-story" data-categorie="peluche" data-prix="48" data-tranche="40-70" data-stock="stock" data-promo="non" data-nouveaute="oui">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-peluche"></use></svg>
+                                    <img class="photo-reelle" src="images/alien-peluche.jpg" alt="Peluche Alien Ooooh de 25 cm : velours vert tendre, trois yeux brodés et antennes souples" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-nouveau">Nouveau</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-paw" aria-hidden="true"></i> Peluche</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Peluche Alien Ooooh</h4>
+                                    <p class="description-produit">Velours vert tendre 25 cm, trois yeux brodés et antennes souples.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-07</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">48 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-alien-peluche" aria-pressed="false" aria-label="Ajouter la peluche Alien Ooooh aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-alien-peluche" data-nom="Peluche Alien Ooooh" data-prix="48" data-image="images/alien-peluche.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-olaf-portecle" data-film="reine-neiges" data-categorie="porte-cles" data-prix="22" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-portecle"></use></svg>
+                                    <img class="photo-reelle" src="images/olaf-portecle.jpg" alt="Porte-clés Olaf Été : bonhomme de neige souriant en PVC souple de 6 cm" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-key" aria-hidden="true"></i> Porte-clés</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Porte-clés Olaf Été</h4>
+                                    <p class="description-produit">Olaf en PVC souple 6 cm, anneau argenté et mousqueton amovible.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. RN-06</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">22 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-olaf-portecle" aria-pressed="false" aria-label="Ajouter le porte-clés Olaf Été aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-olaf-portecle" data-nom="Porte-clés Olaf Été" data-prix="22" data-image="images/olaf-portecle.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-toystory-poster" data-film="toy-story" data-categorie="poster" data-prix="36" data-tranche="moins40" data-stock="stock" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-poster"></use></svg>
+                                    <img class="photo-reelle" src="images/toystory-poster.jpg" alt="Poster Toy Story Infini 40 x 60 cm : ciel bleu et fusée vers l'infini" width="600" height="600" loading="lazy">
+                                    <span class="badge-categorie"><i class="fa-solid fa-image" aria-hidden="true"></i> Poster</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Poster Vers l'Infini</h4>
+                                    <p class="description-produit">Affiche 40 × 60 cm, ciel bleu profond et fusée « vers l'infini ».</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock</span> <span class="reference">Réf. TS-08</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">36 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-toystory-poster" aria-pressed="false" aria-label="Ajouter le poster Vers l'Infini aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-toystory-poster" data-nom="Poster Vers l'Infini" data-prix="36" data-image="images/toystory-poster.jpg"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="rn-reine-neiges-poster" data-film="reine-neiges" data-categorie="poster" data-prix="38" data-tranche="moins40" data-stock="epuise" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-poster"></use></svg>
+                                    <img src="images/reine-neiges-poster.jpg" alt="Poster La Reine des Neiges Aurora 40 x 60 cm : aurores boréales et flocons argentés" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-epuise">Épuisé</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-image" aria-hidden="true"></i> Poster</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">La Reine des Neiges</p>
+                                    <h4>Poster Aurora Glacée</h4>
+                                    <p class="description-produit">Affiche 40 × 60 cm, aurores boréales et flocons argentés.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-epuise"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Réassort en cours</span> <span class="reference">Réf. RN-08</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">38 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="rn-reine-neiges-poster" aria-pressed="false" aria-label="Ajouter le poster Aurora Glacée aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="rn-reine-neiges-poster" data-nom="Poster Aurora Glacée" data-prix="38" data-image="images/reine-neiges-poster.jpg" disabled title="Produit épuisé — réassort prévu">
+                                                <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Bientôt de retour
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="carte-produit" data-id="ts-woody-sac" data-film="toy-story" data-categorie="sac" data-prix="80" data-tranche="70-100" data-stock="epuise" data-promo="non">
+                                <div class="zone-image">
+                                    <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-sac"></use></svg>
+                                    <img class="photo-reelle" src="images/woody-sac.jpg" alt="Sac Woody Cowboy en toile jean avec étoile de shérif cousue et liseré motif vache" width="600" height="600" loading="lazy">
+                                    <span class="badge-produit badge-epuise">Épuisé</span>
+                                    <span class="badge-categorie"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Sac</span>
+                                </div>
+                                <div class="contenu-produit">
+                                    <p class="etiquette-film">Toy Story</p>
+                                    <h4>Sac Woody Cowboy</h4>
+                                    <p class="description-produit">Toile jean, étoile de shérif cousue et liseré motif vache.</p>
+                                    <p class="meta-produit"><span class="pastille-stock stock-epuise"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Réassort en cours</span> <span class="reference">Réf. TS-09</span></p>
+                                    <div class="bas-produit">
+                                        <p class="bloc-prix"><strong class="prix-produit">80 <span class="devise">DT</span></strong></p>
+                                        <div class="actions-produit">
+                                            <button type="button" class="btn-favori" data-action="favori" data-id="ts-woody-sac" aria-pressed="false" aria-label="Ajouter le sac Woody Cowboy aux favoris"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+                                            <button type="button" class="btn-panier" data-action="panier" data-id="ts-woody-sac" data-nom="Sac Woody Cowboy" data-prix="80" data-image="images/woody-sac.jpg" disabled title="Produit épuisé — réassort prévu">
+                                                <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Bientôt de retour
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div><!-- /.grille-produits -->
+
+                        <!-- [IDÉE BONUS] Compteur de résultats calculé en CSS pur (counter) -->
+                        <div class="barre-resultats">
+                            <p class="compte-resultats">
+                                <span class="nombre-resultats" aria-hidden="true"></span>
+                                <span class="texte-resultats">produit(s) affiché(s) sur <strong>27</strong></span>
+                            </p>
+                            <p class="aide-resultats">
+                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                Aucun résultat ? Élargissez la tranche de prix ou revenez à <em>« Tous »</em>.
+                            </p>
+                            <a class="lien-tous-produits" href="#catalogue"><i class="fa-solid fa-border-all" aria-hidden="true"></i> Voir tous les univers</a>
+                        </div>
+                    </section><!-- /.catalogue-produits -->
+                </form>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             [IDÉE BONUS] NOUVEAUTÉS : rail horizontal scroll-snap
+             ========================================================== -->
+        <section class="section-nouveautes" id="nouveautes" aria-labelledby="titre-nouveautes">
+            <div class="conteneur">
+                <div class="entete-section">
+                    <p class="surtitre-section">Arrivages de décembre</p>
+                    <h2 id="titre-nouveautes">Les nouveautés de l'atelier</h2>
+                    <p>Faites glisser le rail horizontalement <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+                </div>
+
+                <div class="rail-nouveautes">
+                    <article class="carte-nouveaute theme-roi-lion">
+                        <div class="zone-image">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-peluche"></use></svg>
+                            <img class="photo-reelle" src="images/simba-peluche.jpg" alt="Peluche Simba Douceur 28 cm, fourrure fauve et crinière brodée" width="400" height="400" loading="lazy">
+                        </div>
+                        <h3>Peluche Simba Douceur</h3>
+                        <p class="film-nouveaute">Le Roi Lion</p>
+                        <p class="prix-nouveaute">55 DT</p>
+                        <a class="lien-nouveaute" href="#roi-lion">Voir la collection</a>
+                    </article>
+                    <article class="carte-nouveaute theme-reine-neiges">
+                        <div class="zone-image">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-sac"></use></svg>
+                            <img class="photo-reelle" src="images/elsa-sac.jpg" alt="Sac Elsa Flocons en toile bleu nuit avec flocons sérigraphiés" width="400" height="400" loading="lazy">
+                        </div>
+                        <h3>Sac Elsa Flocons</h3>
+                        <p class="film-nouveaute">La Reine des Neiges</p>
+                        <p class="prix-nouveaute">78 DT</p>
+                        <a class="lien-nouveaute" href="#reine-neiges">Voir la collection</a>
+                    </article>
+                    <article class="carte-nouveaute theme-toy-story">
+                        <div class="zone-image">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-peluche"></use></svg>
+                            <img class="photo-reelle" src="images/alien-peluche.jpg" alt="Peluche Alien Ooooh 25 cm en velours vert tendre à trois yeux brodés" width="400" height="400" loading="lazy">
+                        </div>
+                        <h3>Peluche Alien Ooooh</h3>
+                        <p class="film-nouveaute">Toy Story</p>
+                        <p class="prix-nouveaute">48 DT</p>
+                        <a class="lien-nouveaute" href="#toy-story">Voir la collection</a>
+                    </article>
+                    <article class="carte-nouveaute theme-reine-neiges">
+                        <div class="zone-image">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-mug"></use></svg>
+                            <img class="photo-reelle" src="images/anna-mug.jpg" alt="Mug Anna et Elsa d'Arendelle 350 ml, décor château et roses" width="400" height="400" loading="lazy">
+                        </div>
+                        <h3>Mug Anna &amp; Elsa</h3>
+                        <p class="film-nouveaute">La Reine des Neiges</p>
+                        <p class="prix-nouveaute">32 DT</p>
+                        <a class="lien-nouveaute" href="#reine-neiges">Voir la collection</a>
+                    </article>
+                    <article class="carte-nouveaute theme-roi-lion">
+                        <div class="zone-image">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-capuche"></use></svg>
+                            <img class="photo-reelle" src="images/simba-capuche.jpg" alt="Capuche Simba en polaire orange avec crinière dorée et oreilles de lion" width="400" height="400" loading="lazy">
+                        </div>
+                        <h3>Capuche Simba Roi</h3>
+                        <p class="film-nouveaute">Le Roi Lion</p>
+                        <p class="prix-nouveaute">65 DT</p>
+                        <a class="lien-nouveaute" href="#roi-lion">Voir la collection</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             ÉDITIONS LIMITÉES (section sombre, jauges de stock)
+             ========================================================== -->
+        <section class="section-editions" id="editions-limitees" aria-labelledby="titre-editions">
+            <div class="conteneur">
+                <div class="entete-section entete-section--clair">
+                    <p class="surtitre-section">Numérotées &amp; certifiées</p>
+                    <h2 id="titre-editions">Éditions limitées</h2>
+                    <p>Chaque pièce est <strong>numérotée à la main</strong> et livrée avec son certificat d'authenticité.</p>
+                </div>
+
+                <div class="grille-editions">
+                    <article class="carte-edition theme-roi-lion">
+                        <figure class="figure-edition">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/mufasa-figurine.jpg" alt="Figurine Mufasa édition limitée 22 cm, socle sculpté et finitions peintes main" width="500" height="500" loading="lazy">
+                            <figcaption class="numero-edition">N° 042 / 300</figcaption>
+                        </figure>
+                        <div class="corps-edition">
+                            <h3>Mufasa — Roi de la Savane</h3>
+                            <p>Résine 22 cm, socle sculpté et dorure à la feuille. <em>Série close en 2027.</em></p>
+                            <ul class="atouts-collector">
+                                <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificat numéroté</li>
+                                <li><i class="fa-solid fa-box-open" aria-hidden="true"></i> Boîte vitrine incluse</li>
+                                <li><i class="fa-solid fa-paintbrush" aria-hidden="true"></i> Peinture à la main</li>
+                            </ul>
+                            <div class="bloc-stock" role="progressbar" aria-valuemin="0" aria-valuemax="300" aria-valuenow="24" aria-label="Stock restant : 24 pièces sur 300">
+                                <span class="jauge-remplissage jauge--8"></span>
+                            </div>
+                            <p class="texte-stock">Plus que <strong>24 pièces</strong> disponibles</p>
+                            <p class="prix-edition">115 DT</p>
+                            <button type="button" class="btn-collector" data-action="panier" data-id="rl-mufasa-figurine" data-nom="Figurine Mufasa — Édition limitée" data-prix="115">
+                                <i class="fa-solid fa-gem" aria-hidden="true"></i> Réserver cette édition
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="carte-edition theme-reine-neiges">
+                        <figure class="figure-edition">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/elsa-figurine.jpg" alt="Figurine Elsa Reine des Glaces 20 cm, robe cristal et socle flocons scintillants" width="500" height="500" loading="lazy">
+                            <figcaption class="numero-edition">N° 118 / 500</figcaption>
+                        </figure>
+                        <div class="corps-edition">
+                            <h3>Elsa — Cristal d'Arendelle</h3>
+                            <p>Robe translucide 20 cm, socle flocons éclairé par LED douce. <em>Reine des glaces.</em></p>
+                            <ul class="atouts-collector">
+                                <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificat numéroté</li>
+                                <li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Socle lumineux LED</li>
+                                <li><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Effet cristal glacé</li>
+                            </ul>
+                            <div class="bloc-stock" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="140" aria-label="Stock restant : 140 pièces sur 500">
+                                <span class="jauge-remplissage jauge--28"></span>
+                            </div>
+                            <p class="texte-stock">Plus que <strong>140 pièces</strong> disponibles</p>
+                            <p class="prix-edition">110 DT</p>
+                            <button type="button" class="btn-collector" data-action="panier" data-id="rn-elsa-figurine" data-nom="Figurine Elsa — Édition limitée" data-prix="110">
+                                <i class="fa-solid fa-gem" aria-hidden="true"></i> Réserver cette édition
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="carte-edition theme-toy-story">
+                        <figure class="figure-edition">
+                            <svg class="visuel-secours" viewBox="0 0 200 200" aria-hidden="true"><use href="#ico-figurine"></use></svg>
+                            <img class="photo-reelle" src="images/buzz-figurine.jpg" alt="Figurine Buzz l'Éclair 20 cm, casque transparent et ailes déployables" width="500" height="500" loading="lazy">
+                            <figcaption class="numero-edition">N° 007 / 250</figcaption>
+                        </figure>
+                        <div class="corps-edition">
+                            <h3>Buzz — Ranger Galactique</h3>
+                            <p>20 cm, casque transparent et ailes déployables. <em>Vers l'infini et au-delà !</em></p>
+                            <ul class="atouts-collector">
+                                <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificat numéroté</li>
+                                <li><i class="fa-solid fa-rocket" aria-hidden="true"></i> Ailes articulées</li>
+                                <li><i class="fa-solid fa-star" aria-hidden="true"></i> Décalques chrome</li>
+                            </ul>
+                            <div class="bloc-stock" role="progressbar" aria-valuemin="0" aria-valuemax="250" aria-valuenow="30" aria-label="Stock restant : 30 pièces sur 250">
+                                <span class="jauge-remplissage jauge--12"></span>
+                            </div>
+                            <p class="texte-stock">Plus que <strong>30 pièces</strong> disponibles</p>
+                            <p class="prix-edition">120 DT</p>
+                            <button type="button" class="btn-collector" data-action="panier" data-id="ts-buzz-figurine" data-nom="Figurine Buzz — Édition limitée" data-prix="120">
+                                <i class="fa-solid fa-gem" aria-hidden="true"></i> Réserver cette édition
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             [IDÉE BONUS] PACKS CADEAUX PAR FILM
+             ========================================================== -->
+        <section class="section-packs" id="packs" aria-labelledby="titre-packs">
+            <div class="conteneur">
+                <div class="entete-section">
+                    <p class="surtitre-section">Idées cadeaux</p>
+                    <h2 id="titre-packs">Packs cadeaux par film</h2>
+                    <p>Trois produits assortis, un coffret cadeau et <strong>une économie immédiate</strong>.</p>
+                </div>
+
+                <div class="grille-packs">
+                    <article class="carte-pack theme-roi-lion">
+                        <p class="etiquette-pack"><i class="fa-solid fa-crown" aria-hidden="true"></i> Le Roi Lion</p>
+                        <h3>Pack Savane Royale</h3>
+                        <ul class="contenu-pack">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Figurine Simba Royal</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Bracelet Simba Crinière</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Mug Hakuna Matata</li>
+                            <li><i class="fa-solid fa-gift" aria-hidden="true"></i> Coffret cadeau doré</li>
+                        </ul>
+                        <p class="prix-pack"><del>140 DT</del> <strong>119 DT</strong></p>
+                        <p class="economie-pack">Vous économisez 21 DT</p>
+                        <button type="button" class="btn-pack" data-action="panier" data-id="pack-roi-lion" data-nom="Pack Savane Royale" data-prix="119">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter le pack
+                        </button>
+                    </article>
+
+                    <article class="carte-pack theme-reine-neiges">
+                        <p class="etiquette-pack"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> La Reine des Neiges</p>
+                        <h3>Pack Arendelle Glacée</h3>
+                        <ul class="contenu-pack">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Figurine Olaf Joyeux</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Capuche Elsa Cristal</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Porte-clés Olaf Été</li>
+                            <li><i class="fa-solid fa-gift" aria-hidden="true"></i> Coffret cadeau flocons</li>
+                        </ul>
+                        <p class="prix-pack"><del>155 DT</del> <strong>129 DT</strong></p>
+                        <p class="economie-pack">Vous économisez 26 DT</p>
+                        <button type="button" class="btn-pack" data-action="panier" data-id="pack-reine-neiges" data-nom="Pack Arendelle Glacée" data-prix="129">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter le pack
+                        </button>
+                    </article>
+
+                    <article class="carte-pack theme-toy-story">
+                        <p class="etiquette-pack"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Toy Story</p>
+                        <h3>Pack Galaxie Jouet</h3>
+                        <ul class="contenu-pack">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Figurine Shérif Woody</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Bracelet Toy Story Étoile</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Mug Rex Dino</li>
+                            <li><i class="fa-solid fa-gift" aria-hidden="true"></i> Coffret cadeau galaxie</li>
+                        </ul>
+                        <p class="prix-pack"><del>151 DT</del> <strong>125 DT</strong></p>
+                        <p class="economie-pack">Vous économisez 26 DT</p>
+                        <button type="button" class="btn-pack" data-action="panier" data-id="pack-toy-story" data-nom="Pack Galaxie Jouet" data-prix="125">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Ajouter le pack
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             GUIDE DES TAILLES + RÉCAPITULATIF DES PRIX (tableaux)
+             ========================================================== -->
+        <section class="section-guide" id="guide-tailles" aria-labelledby="titre-guide">
+            <div class="conteneur">
+                <div class="entete-section">
+                    <p class="surtitre-section">Bien choisir</p>
+                    <h2 id="titre-guide">Guide des tailles &amp; grille des prix</h2>
+                    <p>Mesures en centimètres, prix en <strong>dinars tunisiens (DT)</strong>.</p>
+                </div>
+
+                <div class="grille-guide">
+                    <div class="bloc-tableau">
+                        <h3><i class="fa-solid fa-ruler" aria-hidden="true"></i> Tailles des capuches</h3>
+                        <div class="zone-tableau">
+                            <table class="tableau-guide">
+                                <caption>Guide des tailles des capuches Disney (tour de tête, âge conseillé et prix)</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Taille</th>
+                                        <th scope="col">Tour de tête</th>
+                                        <th scope="col">Âge conseillé</th>
+                                        <th scope="col">Prix capuche</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">S</th>
+                                        <td>52 – 54 cm</td>
+                                        <td>4 – 7 ans</td>
+                                        <td>65 DT</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">M</th>
+                                        <td>55 – 57 cm</td>
+                                        <td>8 – 12 ans</td>
+                                        <td>68 DT</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">L</th>
+                                        <td>58 – 60 cm</td>
+                                        <td>Adolescent / adulte S</td>
+                                        <td>70 DT</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">XL</th>
+                                        <td>61 – 63 cm</td>
+                                        <td>Adulte</td>
+                                        <td>72 DT</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note-tableau"><strong>Astuce :</strong> mesurez le tour de tête juste au-dessus des sourcils, puis ajoutez <em>1 cm</em> de confort.</p>
+                    </div>
+
+                    <div class="bloc-tableau">
+                        <h3><i class="fa-solid fa-tags" aria-hidden="true"></i> Prix par catégorie</h3>
+                        <div class="zone-tableau">
+                            <table class="tableau-guide">
+                                <caption>Récapitulatif des fourchettes de prix par catégorie, en dinars tunisiens</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Catégorie</th>
+                                        <th scope="col">Fourchette</th>
+                                        <th scope="col">Exemple</th>
+                                        <th scope="col">Articles</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">Figurines</th><td>65 – 120 DT</td><td>Buzz l'Éclair 120 DT</td><td>6</td></tr>
+                                    <tr><th scope="row">Bracelets</th><td>24 – 28 DT</td><td>Bracelet Simba 25 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Capuches</th><td>65 – 70 DT</td><td>Capuche Buzz 70 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Mugs</th><td>29 – 32 DT</td><td>Mug Anna &amp; Elsa 32 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Porte-clés</th><td>20 – 22 DT</td><td>Porte-clés Olaf 22 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Peluches</th><td>48 – 55 DT</td><td>Peluche Simba 55 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Posters</th><td>35 – 38 DT</td><td>Poster Aurora 38 DT</td><td>3</td></tr>
+                                    <tr><th scope="row">Sacs</th><td>75 – 80 DT</td><td>Sac Woody 80 DT</td><td>3</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note-tableau"><strong>Total :</strong> 27 références officielles, de 20 DT à 120 DT.</p>
+                    </div>
+                </div>
+
+                <div class="bloc-etapes">
+                    <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Commander en 3 étapes</h3>
+                    <ol class="etapes-commande">
+                        <li><strong>Choisissez votre univers</strong> : cliquez une affiche pour activer le thème du film.</li>
+                        <li><strong>Filtrez</strong> : tranche de prix à gauche, catégorie à droite, tri au centre.</li>
+                        <li><strong>Ajoutez au panier</strong> : le badge du header se met à jour, puis validez la commande.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================
+         FOOTER COMMUN (réutilisable à l'identique par l'équipe)
+         ========================================================== -->
+    <footer class="pied-page">
+        <div class="conteneur-footer">
+            <div class="colonne-footer">
+                <p class="logo-footer">
+                    <svg class="logo-svg logo-svg--footer" viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="22" fill="url(#gradNuit)" stroke="url(#gradOr)" stroke-width="2"/>
+                        <path d="M14 35v-9h20v9z" fill="url(#gradOr)"/>
+                        <path d="M17 26v-6h4v6zM23 26v-9h4v9zM29 26v-6h4v6z" fill="url(#gradOr)"/>
+                        <path d="M15 20l4-5 4 5zM21 17l4-6 4 6zM27 20l4-5 4 5z" fill="#ffd966"/>
+                        <path d="M24 5l1.5 3.2 3.5.5-2.5 2.4.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.5-2.4 3.5-.5z" fill="#ffffff"/>
+                    </svg>
+                    CineFigures
+                </p>
+                <p>Votre boutique dédiée aux figurines et produits officiels de vos univers cinéma préférés.</p>
+                <p class="signature-footer"><em>La magie du cinéma, en collection.</em></p>
+            </div>
+
+            <div class="colonne-footer">
+                <h2 class="titre-colonne-footer">Navigation</h2>
+                <ul class="liens-footer">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="disney.html">Produits Disney</a></li>
+                    <li><a href="#films">Collections par film</a></li>
+                    <li><a href="#nouveautes">Nouveautés</a></li>
+                    <li><a href="favoris.html">Favourite List</a></li>
+                    <li><a href="panier.html">Panier</a></li>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="colonne-footer">
+                <h2 class="titre-colonne-footer">Contact</h2>
+                <address class="adresse-footer">
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ESEN, La Manouba<br>Tunisie</p>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:contact@cinefigures.tn">contact@cinefigures.tn</a></p>
+                    <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+21671600000">+216 71 600 000</a></p>
+                    <p><i class="fa-solid fa-clock" aria-hidden="true"></i> Lun – Sam : 9 h – 18 h</p>
+                </address>
+            </div>
+
+            <div class="colonne-footer">
+                <h2 class="titre-colonne-footer">Infos boutique</h2>
+                <ul class="liens-footer">
+                    <li><a href="#guide-tailles">Guide des tailles</a></li>
+                    <li><a href="#packs">Packs cadeaux</a></li>
+                    <li><a href="#editions-limitees">Éditions limitées</a></li>
+                    <li><a href="#catalogue">Grille des prix en DT</a></li>
+                </ul>
+                <p class="liens-externes">
+                    <a href="https://www.disney.fr/" target="_blank" rel="noopener noreferrer">Site officiel Disney <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><br>
+                    <a href="https://www.esen.tn/" target="_blank" rel="noopener noreferrer">ESEN La Manouba <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </p>
+            </div>
+        </div>
+
+        <div class="bas-footer">
+            <p>© 2026-2027 CineFigures — Projet Web L2BC, ESEN La Manouba. Tous droits réservés.</p>
+            <p><a class="lien-haut" href="#haut"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Retour en haut</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
