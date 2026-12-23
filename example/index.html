@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANDOM.TN — Studios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">FANDOM<span>.TN</span></a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="#disney">Disney</a></li>
+        <li><a href="#wb">Warner Bros.</a></li>
+        <li><a href="produits.html">Produits</a></li>
+        <li><a href="favoris.html">Favoris</a></li>
+        <li><a href="panier.html">Panier</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== DISNEY ==================== -->
+    <section
+      class="studio-scrub"
+      id="disney"
+      data-folder="frames/disney"
+      data-frames="155"
+      data-bg="7, 18, 38"
+      data-theme="dark"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Studio Majeur</p>
+            <h2>The Walt Disney Company</h2>
+          </hgroup>
+          <p class="studio-desc">
+            Des princesses classiques aux héros Marvel et à la galaxie Star Wars :
+            retrouvez nos figurines, jeux et vêtements officiels livrés partout en Tunisie.
+          </p>
+          <nav aria-label="Filiales de The Walt Disney Company">
+            <ul class="subsidiary-list">
+              <li><a href="studios/disney.html">Disney Classics</a></li>
+              <li><a href="studios/pixar.html">Pixar</a></li>
+              <li><a href="studios/marvel.html">Marvel Studios</a></li>
+              <li><a href="studios/starwars.html">Star Wars</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
+    <!-- ==================== WARNER BROS. ==================== -->
+    <section
+      class="studio-scrub"
+      id="wb"
+      data-folder="frames/wb"
+      data-frames="120"
+      data-bg="228, 211, 178"
+      data-theme="warm"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Studio Majeur</p>
+            <h2>Warner Bros. Discovery</h2>
+          </hgroup>
+          <p class="studio-desc">
+            De Poudlard aux rues de Gotham : explorez l'univers Harry Potter, DC Comics
+            et les classiques Warner en éditions collector.
+          </p>
+          <nav aria-label="Filiales de Warner Bros.">
+            <ul class="subsidiary-list">
+              <li><a href="studios/warner.html">Warner Classics</a></li>
+              <li><a href="studios/harrypotter.html">Wizarding World</a></li>
+              <li><a href="studios/dc.html">DC Studios</a></li>
+              <li><a href="studios/looneytunes.html">Looney Tunes</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

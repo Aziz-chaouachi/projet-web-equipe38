@@ -1,0 +1,202 @@
+:root {
+  --bg-rgb: 7, 18, 38;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg-rgb));
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- Floating Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1.5rem, 5vw, 4rem);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent);
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #f4c430;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #f4c430;
+}
+
+/* ---------- Scroll Section ---------- */
+.studio-scrub {
+  position: relative;
+  height: 380vh; /* Scroll distance for the full intro + reading pause */
+}
+
+/* Fixed fullscreen canvas layer for seamless crossfades */
+.scrub-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Soft edge tint so crossfades blend organically with each studio theme */
+.scrub-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 50%, transparent 35%, rgba(var(--bg-rgb), 0.55) 100%),
+    linear-gradient(to right, rgba(var(--bg-rgb), 0.72) 0%, transparent 55%);
+}
+
+.scrub-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Sticky foreground stage holding the left-side studio info */
+.studio-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
+  pointer-events: none;
+}
+
+/* ---------- Studio Card (Left Side) ---------- */
+.studio-overlay {
+  max-width: 470px;
+  padding: 2.25rem;
+  border-radius: 20px;
+  background: rgba(7, 18, 38, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  opacity: 0;
+  transform: translate3d(-28px, 12px, 0);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-overlay.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+/* Warner Bros. Warm Beige & Gold Theme */
+.studio-scrub[data-theme="warm"] .studio-overlay {
+  background: rgba(244, 234, 212, 0.82);
+  color: #261c10;
+  border-color: rgba(158, 122, 54, 0.35);
+}
+
+.studio-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7cc4ff;
+  margin-bottom: 0.5rem;
+}
+
+.studio-scrub[data-theme="warm"] .studio-tag {
+  color: #8f6518;
+}
+
+.studio-overlay h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  margin-bottom: 0.9rem;
+}
+
+.studio-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  opacity: 0.88;
+  margin-bottom: 1.6rem;
+}
+
+/* ---------- Subsidiary Logos / Links ---------- */
+.subsidiary-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.subsidiary-list a {
+  display: block;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.subsidiary-list a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.studio-scrub[data-theme="warm"] .subsidiary-list a {
+  background: rgba(38, 28, 16, 0.08);
+  border-color: rgba(38, 28, 16, 0.18);
+  color: #261c10;
+}
+
+.studio-scrub[data-theme="warm"] .subsidiary-list a:hover {
+  background: rgba(143, 101, 24, 0.22);
+}
