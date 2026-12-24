@@ -9,17 +9,39 @@
 <body>
 
   <header class="site-header">
-    <a class="brand" href="index.html">FANDOM<span>.TN</span></a>
+    <a class="brand" href="#disney">FANDOM<span>.TN</span></a>
+
     <nav aria-label="Navigation principale">
       <ul class="nav-links">
         <li><a href="#disney">Disney</a></li>
+        <li><a href="#marvel">Marvel</a></li>
         <li><a href="#wb">Warner Bros.</a></li>
         <li><a href="#dc">DC</a></li>
+        <li><a href="#netflix">Netflix</a></li>
+        <li><a href="#paramount">Paramount</a></li>
         <li><a href="produits.html">Produits</a></li>
         <li><a href="favoris.html">Favoris</a></li>
         <li><a href="panier.html">Panier</a></li>
       </ul>
     </nav>
+
+    <form class="search" role="search">
+      <input type="search" name="q" list="suggestions" placeholder="Rechercher : Batman, Sonic..." aria-label="Rechercher un univers" required>
+      <datalist id="suggestions">
+        <option value="Disney"></option>
+        <option value="Pixar"></option>
+        <option value="Star Wars"></option>
+        <option value="Marvel"></option>
+        <option value="Harry Potter"></option>
+        <option value="Batman"></option>
+        <option value="Superman"></option>
+        <option value="Stranger Things"></option>
+        <option value="Wednesday"></option>
+        <option value="Transformers"></option>
+        <option value="Sonic"></option>
+      </datalist>
+      <button type="submit">OK</button>
+    </form>
   </header>
 
   <main>
@@ -50,8 +72,43 @@
             <ul class="subsidiary-list">
               <li><a href="studios/disney.html">Disney Classics</a></li>
               <li><a href="studios/pixar.html">Pixar</a></li>
-              <li><a href="studios/marvel.html">Marvel Studios</a></li>
+              <li><a href="#marvel">Marvel Studios</a></li>
               <li><a href="studios/starwars.html">Star Wars</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
+    <!-- ==================== MARVEL ==================== -->
+    <section
+      class="studio-scrub"
+      id="marvel"
+      data-folder="frames/marvel"
+      data-frames="443"
+      data-bg="138, 12, 22"
+      data-theme="marvel"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Univers Vedette · Disney</p>
+            <h2>Marvel Studios</h2>
+          </hgroup>
+          <p class="studio-desc">
+            Avengers, Spider-Man, Iron Man et les X-Men : t-shirts, figurines
+            collector et jeux vidéo inspirés du multivers Marvel livrés en Tunisie.
+          </p>
+          <nav aria-label="Univers Marvel">
+            <ul class="subsidiary-list">
+              <li><a href="studios/marvel.html">Tout Marvel</a></li>
+              <li><a href="studios/marvel.html#avengers">Avengers</a></li>
+              <li><a href="studios/marvel.html#spider-man">Spider-Man</a></li>
+              <li><a href="studios/marvel.html#x-men">X-Men</a></li>
             </ul>
           </nav>
         </aside>
@@ -85,7 +142,7 @@
             <ul class="subsidiary-list">
               <li><a href="studios/warner.html">Warner Classics</a></li>
               <li><a href="studios/harrypotter.html">Wizarding World</a></li>
-              <li><a href="studios/dc.html">DC Studios</a></li>
+              <li><a href="#dc">DC Studios</a></li>
               <li><a href="studios/looneytunes.html">Looney Tunes</a></li>
             </ul>
           </nav>
@@ -122,6 +179,76 @@
               <li><a href="studios/dc.html#batman">Batman &amp; Gotham</a></li>
               <li><a href="studios/dc.html#superman">Superman</a></li>
               <li><a href="studios/dc.html#justice-league">Justice League</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
+    <!-- ==================== NETFLIX ==================== -->
+    <section
+      class="studio-scrub"
+      id="netflix"
+      data-folder="frames/netflix"
+      data-frames="120"
+      data-bg="20, 4, 6"
+      data-theme="netflix"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Studio Original · Streaming</p>
+            <h2>Netflix Originals</h2>
+          </hgroup>
+          <p class="studio-desc">
+            De Hawkins à Nevermore : retrouvez les vêtements, figurines et objets
+            collector issus des séries cultes Netflix disponibles en Tunisie.
+          </p>
+          <nav aria-label="Univers Netflix">
+            <ul class="subsidiary-list">
+              <li><a href="studios/netflix.html">Tout Netflix</a></li>
+              <li><a href="studios/netflix.html#stranger-things">Stranger Things</a></li>
+              <li><a href="studios/netflix.html#wednesday">Wednesday</a></li>
+              <li><a href="studios/netflix.html#squid-game">Squid Game</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
+    <!-- ==================== PARAMOUNT ==================== -->
+    <section
+      class="studio-scrub"
+      id="paramount"
+      data-folder="frames/paramount"
+      data-frames="255"
+      data-bg="18, 42, 74"
+      data-theme="paramount"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Studio Majeur</p>
+            <h2>Paramount Pictures</h2>
+          </hgroup>
+          <p class="studio-desc">
+            Transformers, Sonic, Nickelodeon et les classiques du cinéma : découvrez
+            nos figurines, jeux et vêtements Paramount livrés en Tunisie.
+          </p>
+          <nav aria-label="Filiales de Paramount">
+            <ul class="subsidiary-list">
+              <li><a href="studios/paramount.html">Tout Paramount</a></li>
+              <li><a href="studios/paramount.html#transformers">Transformers</a></li>
+              <li><a href="studios/paramount.html#nickelodeon">Nickelodeon</a></li>
+              <li><a href="studios/paramount.html#sonic">Sonic</a></li>
             </ul>
           </nav>
         </aside>

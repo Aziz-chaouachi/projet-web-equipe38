@@ -22,15 +22,22 @@ body {
 /* ---------- Floating Header ---------- */
 .site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0.75rem;
+  left: 1rem;
+  right: 1rem;
   z-index: 50;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem clamp(1.5rem, 5vw, 4rem);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent);
+  gap: 0.75rem 1.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 24px;
+  background: rgba(8, 10, 18, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .brand {
@@ -48,25 +55,72 @@ body {
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
 }
 
 .nav-links a {
-  color: rgba(255, 255, 255, 0.92);
+  display: block;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  color: #ffffff;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
+  background: rgba(255, 255, 255, 0.14);
   color: #f4c430;
+}
+
+/* ---------- Search ---------- */
+.search {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.search input,
+.search button {
+  font: inherit;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.45rem 0.9rem;
+}
+
+.search input {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search button {
+  background: #f4c430;
+  border-color: #f4c430;
+  color: #10131c;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 /* ---------- Scroll Section ---------- */
 .studio-scrub {
   position: relative;
   height: 380vh;
+}
+
+/* Taller tracks for longer sequences so frames scrub smoothly */
+.studio-scrub[data-theme="paramount"] {
+  height: 520vh;
+}
+
+.studio-scrub[data-theme="marvel"] {
+  height: 750vh;
 }
 
 /* Fixed fullscreen canvas layer for fluid crossfades */
@@ -172,12 +226,35 @@ body {
   font-weight: 600;
   font-size: 0.9rem;
   text-align: center;
-  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .subsidiary-list a:hover {
   background: rgba(255, 255, 255, 0.26);
   transform: translateY(-2px);
+}
+
+/* ---------- Marvel Theme (Cinematic Crimson Red & White) ---------- */
+.studio-scrub[data-theme="marvel"] .studio-overlay {
+  background: rgba(36, 6, 10, 0.8);
+  color: #ffffff;
+  border-color: rgba(230, 36, 41, 0.48);
+}
+
+.studio-scrub[data-theme="marvel"] .studio-tag {
+  color: #ff6b6e;
+}
+
+.studio-scrub[data-theme="marvel"] .subsidiary-list a {
+  background: #e62429;
+  border-color: #e62429;
+  color: #ffffff;
+}
+
+.studio-scrub[data-theme="marvel"] .subsidiary-list a:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #a80d14;
 }
 
 /* ---------- Warner Bros. Theme (Warm Beige & Gold) ---------- */
@@ -221,4 +298,49 @@ body {
 .studio-scrub[data-theme="dc"] .subsidiary-list a:hover {
   background: #08245c;
   border-color: #08245c;
+}
+
+/* ---------- Netflix Theme (Obsidian Black & Red) ---------- */
+.studio-scrub[data-theme="netflix"] .studio-overlay {
+  background: rgba(14, 14, 16, 0.82);
+  color: #ffffff;
+  border-color: rgba(229, 9, 20, 0.42);
+}
+
+.studio-scrub[data-theme="netflix"] .studio-tag {
+  color: #ff4752;
+}
+
+.studio-scrub[data-theme="netflix"] .subsidiary-list a {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+.studio-scrub[data-theme="netflix"] .subsidiary-list a:hover {
+  background: #b20710;
+  border-color: #b20710;
+}
+
+/* ---------- Paramount Theme (Alpine Slate Blue, Silver & Star Gold) ---------- */
+.studio-scrub[data-theme="paramount"] .studio-overlay {
+  background: rgba(14, 32, 58, 0.76);
+  color: #f4f8ff;
+  border-color: rgba(217, 232, 255, 0.28);
+}
+
+.studio-scrub[data-theme="paramount"] .studio-tag {
+  color: #e8c87a;
+}
+
+.studio-scrub[data-theme="paramount"] .subsidiary-list a {
+  background: rgba(217, 232, 255, 0.14);
+  border-color: rgba(217, 232, 255, 0.26);
+  color: #f4f8ff;
+}
+
+.studio-scrub[data-theme="paramount"] .subsidiary-list a:hover {
+  background: #e8c87a;
+  border-color: #e8c87a;
+  color: #10233d;
 }

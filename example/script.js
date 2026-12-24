@@ -13,13 +13,6 @@ const studios = sections.map((section, index) => {
   const frameCount = parseInt(section.dataset.frames, 10);
   const bgRgb = section.dataset.bg.split(',').map(Number);
 
-  const images = [];
-  for (let i = 0; i < frameCount; i++) {
-    const img = new Image();
-    img.src = `${folder}/frame_${String(i + 1).padStart(4, '0')}.webp`;
-    images.push(img);
-  }
-
   return {
     index,
     section,
@@ -27,9 +20,13 @@ const studios = sections.map((section, index) => {
     canvas,
     ctx,
     overlay,
+    folder,
     frameCount,
     bgRgb,
-    images,
+    images: new Array(frameCount),
+    loading: false,
+    loaded: false,
+    doneCallbacks: [],
     targetFrame: 0,
     currentFrame: 0,
     lastDrawn: -1,
@@ -37,6 +34,10 @@ const studios = sections.map((section, index) => {
     currentOpacity: index === 0 ? 1 : 0,
   };
 });
+
+function framePath(folder, i) {
+  return `${folder}/frame_${String(i + 1).padStart(4, '0')}.webp`;
+}
 
 function drawCover(studio, img) {
   if (!img || !img.complete || img.naturalWidth === 0) return;
@@ -64,6 +65,89 @@ function drawCover(studio, img) {
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 }
 
+// Load frames in batches of 8 (every 4th frame first) so 443-frame sequences stay responsive
+function loadStudio(studio, onDone) {
+  if (studio.loaded) {
+    if (onDone) onDone();
+    return;
+  }
+  if (studio.loading) {
+    if (onDone) studio.doneCallbacks.push(onDone);
+    return;
+  }
+
+  studio.loading = true;
+  studio.doneCallbacks = onDone ? [onDone] : [];
+
+  const queue = [];
+  for (let i = 0; i < studio.frameCount; i += 4) queue.push(i);
+  for (let i = 0; i < studio.frameCount; i++) {
+    if (i % 4 !== 0) queue.push(i);
+  }
+
+  const MAX_CONCURRENT = 8;
+  let active = 0;
+  let cursor = 0;
+  let finished = 0;
+
+  function finishOne() {
+    finished++;
+    if (finished === studio.frameCount) {
+      studio.loading = false;
+      studio.loaded = true;
+      const cbs = studio.doneCallbacks;
+      studio.doneCallbacks = [];
+      cbs.forEach((cb) => cb());
+    }
+  }
+
+  function pump() {
+    while (active < MAX_CONCURRENT && cursor < queue.length) {
+      const idx = queue[cursor++];
+      if (studio.images[idx]) {
+        finishOne();
+        continue;
+      }
+
+      active++;
+      const img = new Image();
+      img.decoding = 'async';
+
+      const done = () => {
+        active--;
+        if (idx === Math.round(studio.currentFrame) && img.naturalWidth > 0) {
+          drawCover(studio, img);
+          studio.lastDrawn = idx;
+        }
+        finishOne();
+        pump();
+      };
+
+      img.onload = done;
+      img.onerror = done;
+      img.src = framePath(studio.folder, idx);
+      studio.images[idx] = img;
+    }
+  }
+
+  pump();
+}
+
+// Preload frame 1 of every studio immediately so crossfades never flash empty
+studios.forEach((s) => {
+  const first = new Image();
+  first.decoding = 'async';
+  first.onload = () => drawCover(s, first);
+  first.src = framePath(s.folder, 0);
+  s.images[0] = first;
+});
+
+// Chain-load studios in page order: Disney -> Marvel -> WB -> DC -> Netflix -> Paramount
+function preloadSequentially(i = 0) {
+  if (i >= studios.length) return;
+  loadStudio(studios[i], () => preloadSequentially(i + 1));
+}
+
 function resizeAll() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   studios.forEach((s) => {
@@ -83,6 +167,11 @@ function updateScrollTargets() {
   studios.forEach((s, i) => {
     const rect = s.section.getBoundingClientRect();
 
+    // Priority-load any studio when the user scrolls near or clicks its nav link
+    if (rect.top < vh * 2.5 && rect.bottom > -vh) {
+      loadStudio(s);
+    }
+
     // 1. Crossfade opacity between consecutive studios
     const entryAlpha =
       i === 0 ? 1 : clamp((vh - rect.top) / crossfadeZone, 0, 1);
@@ -93,7 +182,7 @@ function updateScrollTargets() {
 
     s.targetOpacity = Math.min(entryAlpha, exitAlpha);
 
-    // 2. Morph ambient background color smoothly across all 3 studios
+    // 2. Morph ambient background color across Disney -> Marvel -> WB -> DC -> Netflix -> Paramount
     if (i > 0 && entryAlpha > 0) {
       const prevBg = studios[i - 1].bgRgb;
       blendedBg = [
@@ -103,14 +192,16 @@ function updateScrollTargets() {
       ];
     }
 
-    // 3. Map scroll progress to frame index
+    // 3. Map scroll progress to frame index (scales automatically with each studio's height)
     const startOffset = i === 0 ? 0 : vh * 0.25;
     const endOffset = -(s.section.offsetHeight - vh);
     const progress = clamp((startOffset - rect.top) / (startOffset - endOffset), 0, 1);
 
+    // Finish intro by 76% scroll so the final frame holds while user reads the overlay
     const videoProgress = Math.min(progress / 0.76, 1);
     s.targetFrame = videoProgress * (s.frameCount - 1);
 
+    // Show left-side overlay after intro finishes, hide cleanly before crossfade
     const showOverlay = progress >= 0.68 && exitAlpha > 0.55;
     s.overlay.classList.toggle('is-visible', showOverlay);
   });
@@ -120,6 +211,7 @@ function updateScrollTargets() {
 
 function animate() {
   studios.forEach((s) => {
+    // Smoothly ease opacity & subtle zoom during crossfade
     s.currentOpacity += (s.targetOpacity - s.currentOpacity) * 0.14;
     if (s.currentOpacity < 0.004) {
       s.backdrop.style.opacity = '0';
@@ -132,11 +224,13 @@ function animate() {
     const subtleScale = 1 + (1 - s.currentOpacity) * 0.04;
     s.backdrop.style.transform = `scale(${subtleScale.toFixed(4)})`;
 
+    // Smoothly ease frame scrubbing (forward & rewind)
     s.currentFrame += (s.targetFrame - s.currentFrame) * 0.14;
     const frameIndex = Math.round(s.currentFrame);
+    const img = s.images[frameIndex];
 
-    if (frameIndex !== s.lastDrawn && s.images[frameIndex]?.complete) {
-      drawCover(s, s.images[frameIndex]);
+    if (frameIndex !== s.lastDrawn && img?.complete && img.naturalWidth > 0) {
+      drawCover(s, img);
       s.lastDrawn = frameIndex;
     }
   });
@@ -144,13 +238,57 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-studios.forEach((s) => {
-  s.images[0].onload = () => drawCover(s, s.images[0]);
-});
-
 window.addEventListener('resize', resizeAll);
 window.addEventListener('scroll', updateScrollTargets, { passive: true });
 
 resizeAll();
+preloadSequentially(0);
 updateScrollTargets();
 animate();
+
+// ---------- Navigation and search ----------
+
+// Scroll to the part of a studio section where its card is visible
+function goToStudio(id) {
+  const section = document.getElementById(id);
+  const distance = section.offsetHeight - window.innerHeight;
+  window.scrollTo({ top: section.offsetTop + distance * 0.8, behavior: 'smooth' });
+}
+
+// Every link that starts with # uses goToStudio
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    goToStudio(link.getAttribute('href').slice(1));
+  });
+});
+
+// Words that lead to each section
+const keywords = {
+  disney: 'disney pixar star wars',
+  marvel: 'marvel avengers spider-man spiderman iron man x-men',
+  wb: 'warner bros harry potter looney tunes',
+  dc: 'dc batman superman wonder woman justice league',
+  netflix: 'netflix stranger things wednesday squid game',
+  paramount: 'paramount transformers nickelodeon sonic',
+};
+
+const searchForm = document.querySelector('.search');
+const searchInput = searchForm.querySelector('input');
+
+searchForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const word = searchInput.value.trim().toLowerCase();
+  const id = Object.keys(keywords).find((key) => keywords[key].includes(word));
+
+  if (word.length >= 2 && id) {
+    goToStudio(id);
+    searchInput.blur();
+  } else {
+    searchInput.setCustomValidity('Aucun univers trouvé');
+    searchInput.reportValidity();
+  }
+});
+
+// Remove the error message when the user types again
+searchInput.addEventListener('input', () => searchInput.setCustomValidity(''));
