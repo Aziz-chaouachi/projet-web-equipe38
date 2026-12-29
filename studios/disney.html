@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANDOM.TN — Disney</title>
+  <link rel="stylesheet" href="disney.css">
+</head>
+<body data-active="disney-classics">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html#disney">FANDOM<span>.TN</span></a>
+
+    <nav aria-label="Navigation Disney">
+      <ul class="nav-links">
+        <li><a href="#disney-classics" class="is-active">Disney Classics</a></li>
+        <li><a href="#pixar">Pixar</a></li>
+        <li><a href="#marvel">Marvel</a></li>
+        <li><a href="#starwars">Star Wars</a></li>
+        <li><a href="../produits.html">Produits</a></li>
+        <li><a href="../favoris.html">Favoris</a></li>
+        <li><a href="../panier.html">Panier</a></li>
+      </ul>
+    </nav>
+
+    <a class="back-link" href="../index.html#disney">← Studios</a>
+  </header>
+
+  <main class="disney-page">
+
+    <!-- ==================== STUDIOS (ZONE PRINCIPALE) ==================== -->
+    <section class="studios" aria-label="Filiales de The Walt Disney Company">
+
+      <article class="studio is-active" id="disney-classics" data-index="0" data-theme="disney-classics" data-bg="7, 18, 38">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="disneyanimation.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="disneyanimation.jpeg" alt="Walt Disney Animation Studios">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Walt Disney Animation Studios</p>
+          <h2>Disney Classics</h2>
+          <p>
+            Le cœur historique de The Walt Disney Company. De Blanche-Neige et Le Roi Lion
+            jusqu'à La Reine des Neiges et Vaiana, les grands classiques d'animation qui ont
+            marqué toutes les générations.
+          </p>
+        </section>
+      </article>
+
+      <article class="studio" id="pixar" data-index="1" data-theme="pixar" data-bg="13, 42, 74">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="pixar.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="pixar.jpeg" alt="Pixar Animation Studios">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Animation 3D</p>
+          <h2>Pixar</h2>
+          <p>
+            Pionnier de l'animation 3D, Pixar mêle humour, émotion et imagination à travers
+            des films cultes comme Toy Story, Cars, Monstres &amp; Cie, Là-haut, Coco et
+            Vice-Versa.
+          </p>
+        </section>
+      </article>
+
+      <article class="studio" id="marvel" data-index="2" data-theme="marvel" data-bg="118, 12, 20">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="marvel.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="marvel.jpeg" alt="Marvel Studios">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Marvel Cinematic Universe</p>
+          <h2>Marvel Studios</h2>
+          <p>
+            Avengers, Spider-Man, Iron Man, Black Panther et les X-Men : tout l'univers des
+            super-héros Marvel, des comics d'origine jusqu'aux plus grands films du MCU.
+          </p>
+        </section>
+      </article>
+
+      <article class="studio" id="starwars" data-index="3" data-theme="starwars" data-bg="10, 12, 20">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="starwars.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="starwars.jpeg" alt="Lucasfilm Star Wars">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Lucasfilm</p>
+          <h2>Star Wars</h2>
+          <p>
+            Une galaxie lointaine, très lointaine : Jedi, Sith, Dark Vador, Grogu et le
+            Faucon Millenium au cœur de la saga de science-fiction créée par George Lucas.
+          </p>
+        </section>
+      </article>
+
+    </section>
+
+    <!-- ==================== ROUE À DROITE ==================== -->
+    <aside class="wheel-rail" aria-label="Accès rapide aux produits">
+      <ol class="wheel">
+        <li class="spoke is-active" style="--spoke: 0deg;">
+          <a class="wheel-btn" href="../produits.html#disney">Produits Disney →</a>
+        </li>
+        <li class="spoke" style="--spoke: -90deg;">
+          <a class="wheel-btn" href="../produits.html#pixar">Produits Pixar →</a>
+        </li>
+        <li class="spoke" style="--spoke: -180deg;">
+          <a class="wheel-btn" href="../produits.html#marvel">Produits Marvel →</a>
+        </li>
+        <li class="spoke" style="--spoke: -270deg;">
+          <a class="wheel-btn" href="../produits.html#starwars">Produits Star Wars →</a>
+        </li>
+      </ol>
+    </aside>
+
+  </main>
+
+  <script src="disney.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANDOM.TN — Warner Bros. Discovery</title>
+  <link rel="stylesheet" href="warner.css">
+</head>
+<body data-active="warner-classics">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html#wb">FANDOM<span>.TN</span></a>
+
+    <nav aria-label="Navigation Warner Bros.">
+      <ul class="nav-links">
+        <li><a href="#warner-classics" class="is-active">Warner Classics</a></li>
+        <li><a href="#wizarding-world">Wizarding World</a></li>
+        <li><a href="#dc">DC Studios</a></li>
+        <li><a href="#looney-tunes">Looney Tunes</a></li>
+        <li><a href="../produits.html">Produits</a></li>
+        <li><a href="../favoris.html">Favoris</a></li>
+        <li><a href="../panier.html">Panier</a></li>
+      </ul>
+    </nav>
+
+    <a class="back-link" href="../index.html#wb">← Studios</a>
+  </header>
+
+  <main class="warner-page">
+
+    <!-- ==================== STUDIOS (ZONE PRINCIPALE) ==================== -->
+    <section class="studios" aria-label="Filiales de Warner Bros. Discovery">
+
+      <!-- 1. WARNER CLASSICS -->
+      <article class="studio is-active" id="warner-classics" data-index="0" data-theme="warner-classics" data-bg="46, 35, 18">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="warner.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="warner.jpeg" alt="Warner Bros. Pictures">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Warner Bros. Pictures</p>
+          <h2>Warner Classics</h2>
+          <p>
+            Un siècle de grand cinéma à Hollywood. De Matrix et Le Seigneur des Anneaux
+            jusqu'à Dune, Friends et Scooby-Doo, Warner Bros. rassemble certains des films
+            et séries les plus cultes de la pop culture.
+          </p>
+        </section>
+      </article>
+
+      <!-- 2. WIZARDING WORLD -->
+      <article class="studio" id="wizarding-world" data-index="1" data-theme="wizarding-world" data-bg="24, 16, 44">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="wizardingworld.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="wizardingworld.jpeg" alt="Wizarding World — Harry Potter">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Poudlard · Monde des Sorciers</p>
+          <h2>Wizarding World</h2>
+          <p>
+            De la voie 9 ¾ aux couloirs de Poudlard, l'univers de Harry Potter et des Animaux
+            Fantastiques continue de fasciner les fans : baguettes, écharpes des quatre maisons,
+            figurines et objets magiques collector.
+          </p>
+        </section>
+      </article>
+
+      <!-- 3. DC STUDIOS -->
+      <article class="studio" id="dc" data-index="2" data-theme="dc" data-bg="12, 46, 108">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="dc.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="dc.jpeg" alt="DC Comics & Studios">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">DC Comics &amp; Studios</p>
+          <h2>DC Studios</h2>
+          <p>
+            Batman, Superman, Wonder Woman, Flash et la Justice League : des rues sombres de
+            Gotham à Metropolis, retrouvez les héros et vilains légendaires qui ont façonné
+            l'histoire des comics.
+          </p>
+        </section>
+      </article>
+
+      <!-- 4. LOONEY TUNES -->
+      <article class="studio" id="looney-tunes" data-index="3" data-theme="looney-tunes" data-bg="78, 22, 14">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="looneytunes.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="looneytunes.jpeg" alt="Looney Tunes">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Animation Classique · Warner</p>
+          <h2>Looney Tunes</h2>
+          <p>
+            Bugs Bunny, Daffy Duck, Titi et Grosminet, Taz ou Bip Bip et Coyote : l'humour
+            décalé et l'énergie intemporelle des dessins animés les plus célèbres de Warner
+            Bros.
+          </p>
+        </section>
+      </article>
+
+    </section>
+
+    <!-- ==================== ROUE À DROITE ==================== -->
+    <aside class="wheel-rail" aria-label="Accès rapide aux produits Warner">
+      <ol class="wheel">
+        <li class="spoke is-active" style="--spoke: 0deg;">
+          <a class="wheel-btn" href="../produits.html#warner">Produits Warner →</a>
+        </li>
+        <li class="spoke" style="--spoke: -90deg;">
+          <a class="wheel-btn" href="../produits.html#wizarding-world">Produits Harry Potter →</a>
+        </li>
+        <li class="spoke" style="--spoke: -180deg;">
+          <a class="wheel-btn" href="../produits.html#dc">Produits DC →</a>
+        </li>
+        <li class="spoke" style="--spoke: -270deg;">
+          <a class="wheel-btn" href="../produits.html#looney-tunes">Produits Looney Tunes →</a>
+        </li>
+      </ol>
+    </aside>
+
+  </main>
+
+  <script src="warner.js"></script>
+</body>
+</html>
