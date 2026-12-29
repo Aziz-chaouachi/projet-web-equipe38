@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANDOM.TN — Marvel Studios</title>
+  <link rel="stylesheet" href="marvel.css">
+</head>
+<body data-active="marvel">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html#marvel">FANDOM<span>.TN</span></a>
+
+    <nav aria-label="Navigation Marvel">
+      <ul class="nav-links">
+        <li><a href="#spider-man">Spider-Man</a></li>
+        <li><a href="#x-men">Deadpool &amp; X-Men</a></li>
+        <li><a href="#avengers">Avengers</a></li>
+        <li><a href="#fantastic-four">Fantastic Four</a></li>
+        <li><a href="../produits.html">Produits</a></li>
+        <li><a href="../favoris.html">Favoris</a></li>
+        <li><a href="../panier.html">Panier</a></li>
+      </ul>
+    </nav>
+
+    <a class="back-link" href="../index.html#marvel">← Studios</a>
+  </header>
+
+  <main class="marvel-page">
+
+    <!-- ==================== INTRO + 4 UNIVERS MARVEL ==================== -->
+    <section class="studios" aria-label="Univers Marvel Studios">
+
+      <!-- INTRO (la roue reste cachée ici) -->
+      <article class="studio studio-intro is-active" id="marvel-intro" data-index="0" data-wheel="-1" data-theme="marvel" data-bg="118, 12, 20">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="marvel.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="marvel.jpeg" alt="Marvel Studios">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Marvel Cinematic Universe · Comics</p>
+          <h1>Marvel Studios</h1>
+          <p>
+            Des pages de comics légendaires jusqu'au multivers cinématographique, Marvel
+            réunit les plus grands super-héros de la pop culture. Figurines collector,
+            vêtements et accessoires officiels livrés partout en Tunisie.
+          </p>
+          <p class="scroll-hint">Faites défiler pour explorer les univers ↓</p>
+        </section>
+      </article>
+
+      <!-- 1. SPIDER-MAN -->
+      <article class="studio" id="spider-man" data-index="1" data-wheel="0" data-theme="spider-man" data-bg="18, 34, 76">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="spiderman.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="spiderman.jpeg" alt="Spider-Man">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">New York · Spider-Verse</p>
+          <h2>Spider-Man</h2>
+          <p>
+            De Peter Parker à Miles Morales, le tisseur le plus célèbre de New York balance
+            entre humour, responsabilités et combats épiques contre Venom, le Bouffon Vert
+            et le Docteur Octopus.
+          </p>
+        </section>
+      </article>
+
+      <!-- 2. DEADPOOL & X-MEN -->
+      <article class="studio" id="x-men" data-index="2" data-wheel="1" data-theme="x-men" data-bg="74, 10, 18">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="deadpoolxmen.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="deadpoolxmen.jpeg" alt="Deadpool et X-Men">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Mutants · Mercenaire Provocateur</p>
+          <h2>Deadpool &amp; X-Men</h2>
+          <p>
+            Wolverine, Deadpool, Magnéto et l'école du Professeur Xavier : l'univers des
+            mutants mêle action brute, griffes en adamantium et humour complètement déjanté.
+          </p>
+        </section>
+      </article>
+
+      <!-- 3. AVENGERS -->
+      <article class="studio" id="avengers" data-index="3" data-wheel="2" data-theme="avengers" data-bg="16, 26, 52">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="avengers.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="avengers.jpeg" alt="Avengers">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">Les Plus Grands Héros de la Terre</p>
+          <h2>Avengers</h2>
+          <p>
+            Iron Man, Captain America, Thor, Hulk, Black Widow et Doctor Strange unis face
+            aux plus grandes menaces de la galaxie, d'Ultron jusqu'à Thanos et les Pierres
+            d'Infinité.
+          </p>
+        </section>
+      </article>
+
+      <!-- 4. FANTASTIC FOUR -->
+      <article class="studio" id="fantastic-four" data-index="4" data-wheel="3" data-theme="fantastic-four" data-bg="10, 56, 118">
+        <figure class="studio-backdrop" aria-hidden="true">
+          <img src="fantasticfour.jpeg" alt="">
+        </figure>
+
+        <figure class="studio-img">
+          <img src="fantasticfour.jpeg" alt="Fantastic Four">
+        </figure>
+
+        <section class="studio-text">
+          <p class="studio-sub">La Première Famille Marvel</p>
+          <h2>Fantastic Four</h2>
+          <p>
+            Reed Richards, Sue Storm, Johnny Storm et Ben Grimm : quatre explorateurs dotés
+            de pouvoirs extraordinaires qui repoussent les limites de la science face au
+            Docteur Fatalis et à Galactus.
+          </p>
+        </section>
+      </article>
+
+    </section>
+
+    <!-- ==================== ROUE À 4 POSITIONS (APPARAÎT APRÈS L'INTRO) ==================== -->
+    <aside class="wheel-rail" aria-label="Accès rapide aux produits Marvel">
+      <ol class="wheel">
+        <li class="spoke" style="--spoke: 0deg;">
+          <a class="wheel-btn" href="../produits.html#spider-man">Produits Spider-Man →</a>
+        </li>
+        <li class="spoke" style="--spoke: -90deg;">
+          <a class="wheel-btn" href="../produits.html#x-men">Produits Deadpool &amp; X-Men →</a>
+        </li>
+        <li class="spoke" style="--spoke: -180deg;">
+          <a class="wheel-btn" href="../produits.html#avengers">Produits Avengers →</a>
+        </li>
+        <li class="spoke" style="--spoke: -270deg;">
+          <a class="wheel-btn" href="../produits.html#fantastic-four">Produits Fantastic Four →</a>
+        </li>
+      </ol>
+    </aside>
+
+  </main>
+
+  <script src="marvel.js"></script>
+</body>
+</html>
