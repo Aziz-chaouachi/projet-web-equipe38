@@ -9,7 +9,7 @@
 <body>
 
   <header class="site-header">
-    <a class="brand" href="#disney">FANDOME></a>
+    <a class="brand" href="#fandome">FANDOME</a>
 
     <nav aria-label="Navigation principale">
       <ul class="nav-links">
@@ -22,6 +22,7 @@
         <li><a href="produits.html">Produits</a></li>
         <li><a href="favoris.html">Favoris</a></li>
         <li><a href="panier.html">Panier</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 
@@ -36,7 +37,8 @@
         <option value="Batman"></option>
         <option value="Superman"></option>
         <option value="Stranger Things"></option>
-        <option value="Wednesday"></option>
+        <option value="Money Heist"></option>
+        <option value="Squid Game"></option>
         <option value="Transformers"></option>
         <option value="Sonic"></option>
       </datalist>
@@ -45,6 +47,40 @@
   </header>
 
   <main>
+    <!-- ==================== INTRO FANDOME ==================== -->
+    <section
+      class="studio-scrub"
+      id="fandome"
+      data-folder="frames/fandome"
+      data-frames="480"
+      data-bg="10, 12, 22"
+      data-theme="fandome"
+    >
+      <figure class="scrub-backdrop" aria-hidden="true">
+        <canvas class="scrub-canvas"></canvas>
+      </figure>
+
+      <article class="studio-stage">
+        <aside class="studio-overlay">
+          <hgroup>
+            <p class="studio-tag">Bienvenue chez FANDOME</p>
+            <h2>Tous vos univers cultes au même endroit</h2>
+          </hgroup>
+          <p class="studio-desc">
+            FANDOME rassemble les plus grands studios du cinéma et des séries :
+            figurines collector, vêtements et objets officiels inspirés de vos mondes
+            préférés, livrés partout en Tunisie.
+          </p>
+          <nav aria-label="Accès rapide FANDOME">
+            <ul class="subsidiary-list">
+              <li><a href="#disney">Explorer les studios</a></li>
+              <li><a href="#contact">Nous contacter ↓</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
     <!-- ==================== DISNEY ==================== -->
     <section
       class="studio-scrub"
@@ -70,10 +106,10 @@
           </p>
           <nav aria-label="Filiales de The Walt Disney Company">
             <ul class="subsidiary-list">
-              <li><a href="studios/disney.html">Disney Classics</a></li>
-              <li><a href="studios/pixar.html">Pixar</a></li>
+              <li><a href="studios/disney.html#disney-classics" target="_blank" rel="noopener noreferrer">Disney Classics</a></li>
+              <li><a href="studios/disney.html#pixar" target="_blank" rel="noopener noreferrer">Pixar</a></li>
               <li><a href="#marvel">Marvel Studios</a></li>
-              <li><a href="studios/starwars.html">Star Wars</a></li>
+              <li><a href="studios/disney.html#starwars" target="_blank" rel="noopener noreferrer">Star Wars</a></li>
             </ul>
           </nav>
         </aside>
@@ -100,15 +136,15 @@
             <h2>Marvel Studios</h2>
           </hgroup>
           <p class="studio-desc">
-            Avengers, Spider-Man, Iron Man et les X-Men : t-shirts, figurines
+            Avengers, Spider-Man, Deadpool, X-Men et Fantastic Four : t-shirts, figurines
             collector et jeux vidéo inspirés du multivers Marvel livrés en Tunisie.
           </p>
           <nav aria-label="Univers Marvel">
             <ul class="subsidiary-list">
-              <li><a href="studios/marvel.html">Tout Marvel</a></li>
-              <li><a href="studios/marvel.html#avengers">Avengers</a></li>
-              <li><a href="studios/marvel.html#spider-man">Spider-Man</a></li>
-              <li><a href="studios/marvel.html#x-men">X-Men</a></li>
+              <li><a href="studios/marvel.html" target="_blank" rel="noopener noreferrer">Tout Marvel</a></li>
+              <li><a href="studios/marvel.html#avengers" target="_blank" rel="noopener noreferrer">Avengers</a></li>
+              <li><a href="studios/marvel.html#spider-man" target="_blank" rel="noopener noreferrer">Spider-Man</a></li>
+              <li><a href="studios/marvel.html#x-men" target="_blank" rel="noopener noreferrer">Deadpool &amp; X-Men</a></li>
             </ul>
           </nav>
         </aside>
@@ -140,10 +176,10 @@
           </p>
           <nav aria-label="Filiales de Warner Bros.">
             <ul class="subsidiary-list">
-              <li><a href="studios/warner.html">Warner Classics</a></li>
-              <li><a href="studios/harrypotter.html">Wizarding World</a></li>
+              <li><a href="studios/warner.html#warner-classics" target="_blank" rel="noopener noreferrer">Warner Classics</a></li>
+              <li><a href="studios/warner.html#wizarding-world" target="_blank" rel="noopener noreferrer">Wizarding World</a></li>
               <li><a href="#dc">DC Studios</a></li>
-              <li><a href="studios/looneytunes.html">Looney Tunes</a></li>
+              <li><a href="studios/warner.html#looney-tunes" target="_blank" rel="noopener noreferrer">Looney Tunes</a></li>
             </ul>
           </nav>
         </aside>
@@ -170,15 +206,15 @@
             <h2>DC Comics &amp; Studios</h2>
           </hgroup>
           <p class="studio-desc">
-            Batman, Superman, Wonder Woman et la Justice League : t-shirts, figurines
+            Batman, Superman, Wonder Woman, Justice League et Teen Titans : t-shirts, figurines
             articulées et jeux vidéo dédiés aux plus grands héros de DC.
           </p>
           <nav aria-label="Univers DC">
             <ul class="subsidiary-list">
-              <li><a href="studios/dc.html">Tout DC</a></li>
-              <li><a href="studios/dc.html#batman">Batman &amp; Gotham</a></li>
-              <li><a href="studios/dc.html#superman">Superman</a></li>
-              <li><a href="studios/dc.html#justice-league">Justice League</a></li>
+              <li><a href="studios/dc.html" target="_blank" rel="noopener noreferrer">Tout DC</a></li>
+              <li><a href="studios/dc.html#batman" target="_blank" rel="noopener noreferrer">Batman &amp; Gotham</a></li>
+              <li><a href="studios/dc.html#superman" target="_blank" rel="noopener noreferrer">Superman</a></li>
+              <li><a href="studios/dc.html#justice-league" target="_blank" rel="noopener noreferrer">Justice League</a></li>
             </ul>
           </nav>
         </aside>
@@ -205,15 +241,15 @@
             <h2>Netflix Originals</h2>
           </hgroup>
           <p class="studio-desc">
-            De Hawkins à Nevermore : retrouvez les vêtements, figurines et objets
+            De Hawkins à Madrid : retrouvez les vêtements, figurines et objets
             collector issus des séries cultes Netflix disponibles en Tunisie.
           </p>
           <nav aria-label="Univers Netflix">
             <ul class="subsidiary-list">
-              <li><a href="studios/netflix.html">Tout Netflix</a></li>
-              <li><a href="studios/netflix.html#stranger-things">Stranger Things</a></li>
-              <li><a href="studios/netflix.html#wednesday">Wednesday</a></li>
-              <li><a href="studios/netflix.html#squid-game">Squid Game</a></li>
+              <li><a href="studios/netflix.html" target="_blank" rel="noopener noreferrer">Tout Netflix</a></li>
+              <li><a href="studios/netflix.html#stranger-things" target="_blank" rel="noopener noreferrer">Stranger Things</a></li>
+              <li><a href="studios/netflix.html#money-heist" target="_blank" rel="noopener noreferrer">Money Heist</a></li>
+              <li><a href="studios/netflix.html#squid-game" target="_blank" rel="noopener noreferrer">Squid Game</a></li>
             </ul>
           </nav>
         </aside>
@@ -245,16 +281,59 @@
           </p>
           <nav aria-label="Filiales de Paramount">
             <ul class="subsidiary-list">
-              <li><a href="studios/paramount.html">Tout Paramount</a></li>
-              <li><a href="studios/paramount.html#transformers">Transformers</a></li>
-              <li><a href="studios/paramount.html#nickelodeon">Nickelodeon</a></li>
-              <li><a href="studios/paramount.html#sonic">Sonic</a></li>
+              <li><a href="studios/paramount.html" target="_blank" rel="noopener noreferrer">Tout Paramount</a></li>
+              <li><a href="studios/paramount.html#transformers" target="_blank" rel="noopener noreferrer">Transformers</a></li>
+              <li><a href="studios/paramount.html#nickelodeon" target="_blank" rel="noopener noreferrer">Nickelodeon</a></li>
+              <li><a href="studios/paramount.html#sonic" target="_blank" rel="noopener noreferrer">Sonic</a></li>
             </ul>
           </nav>
         </aside>
       </article>
     </section>
   </main>
+
+  <!-- ==================== CONTACT (SOUS PARAMOUNT) ==================== -->
+  <footer class="site-contact" id="contact">
+    <section class="contact-info">
+      <hgroup>
+        <p class="contact-tag">Contact · FANDOME</p>
+        <h2>Une question ou une commande spéciale ?</h2>
+      </hgroup>
+      <p>
+        Vous cherchez une figurine précise, un renseignement sur la livraison en Tunisie
+        ou un partenariat ? Écrivez-nous directement.
+      </p>
+      <address class="contact-details">
+        <p><strong>Email :</strong> <a href="mailto:contact@fandome.tn">contact@fandome.tn</a></p>
+        <p><strong>Téléphone :</strong> <a href="tel:+21600000000">+216 00 000 000</a></p>
+        <p><strong>Localisation :</strong> Tunis, Tunisie</p>
+      </address>
+    </section>
+
+    <form class="contact-form">
+      <fieldset>
+        <legend>Envoyer un message</legend>
+
+        <label>
+          Nom complet
+          <input type="text" name="name" placeholder="Votre nom" required>
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" placeholder="vous@exemple.com" required>
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" rows="4" placeholder="Votre message, produit recherché..." required></textarea>
+        </label>
+
+        <button type="submit">Envoyer</button>
+        <output class="contact-status" aria-live="polite"></output>
+      </fieldset>
+    </form>
+  </footer>
 
   <script src="script.js"></script>
 </body>
