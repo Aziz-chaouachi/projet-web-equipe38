@@ -65,7 +65,7 @@ function drawCover(studio, img) {
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 }
 
-// Load frames in batches of 8 (every 4th frame first) so 443-frame sequences stay responsive
+// Charge les frames par lots de 8 (1 sur 4 d'abord) pour rester fluide sur les longues séquences
 function loadStudio(studio, onDone) {
   if (studio.loaded) {
     if (onDone) onDone();
@@ -133,7 +133,7 @@ function loadStudio(studio, onDone) {
   pump();
 }
 
-// Preload frame 1 of every studio immediately so crossfades never flash empty
+// Précharge la première frame de chaque section pour éviter les écrans vides
 studios.forEach((s) => {
   const first = new Image();
   first.decoding = 'async';
@@ -142,7 +142,7 @@ studios.forEach((s) => {
   s.images[0] = first;
 });
 
-// Chain-load studios in page order: Disney -> Marvel -> WB -> DC -> Netflix -> Paramount
+// Charge les sections dans l'ordre : Fandome -> Disney -> Marvel -> WB -> DC -> Netflix -> Paramount
 function preloadSequentially(i = 0) {
   if (i >= studios.length) return;
   loadStudio(studios[i], () => preloadSequentially(i + 1));
@@ -167,22 +167,22 @@ function updateScrollTargets() {
   studios.forEach((s, i) => {
     const rect = s.section.getBoundingClientRect();
 
-    // Priority-load any studio when the user scrolls near or clicks its nav link
     if (rect.top < vh * 2.5 && rect.bottom > -vh) {
       loadStudio(s);
     }
 
-    // 1. Crossfade opacity between consecutive studios
+    // 1. Fondu enchaîné entre sections (y compris sortie de Paramount avant Contact)
     const entryAlpha =
       i === 0 ? 1 : clamp((vh - rect.top) / crossfadeZone, 0, 1);
-    const exitAlpha =
-      i === studios.length - 1
-        ? 1
-        : clamp((rect.bottom - (vh - crossfadeZone)) / crossfadeZone, 0, 1);
+    const exitAlpha = clamp(
+      (rect.bottom - (vh - crossfadeZone)) / crossfadeZone,
+      0,
+      1
+    );
 
     s.targetOpacity = Math.min(entryAlpha, exitAlpha);
 
-    // 2. Morph ambient background color across Disney -> Marvel -> WB -> DC -> Netflix -> Paramount
+    // 2. Morphing de la couleur ambiante au fil du scroll
     if (i > 0 && entryAlpha > 0) {
       const prevBg = studios[i - 1].bgRgb;
       blendedBg = [
@@ -192,16 +192,15 @@ function updateScrollTargets() {
       ];
     }
 
-    // 3. Map scroll progress to frame index (scales automatically with each studio's height)
+    // 3. Progression du scroll -> index de frame
     const startOffset = i === 0 ? 0 : vh * 0.25;
     const endOffset = -(s.section.offsetHeight - vh);
     const progress = clamp((startOffset - rect.top) / (startOffset - endOffset), 0, 1);
 
-    // Finish intro by 76% scroll so the final frame holds while user reads the overlay
     const videoProgress = Math.min(progress / 0.76, 1);
     s.targetFrame = videoProgress * (s.frameCount - 1);
 
-    // Show left-side overlay after intro finishes, hide cleanly before crossfade
+    // Affiche la carte à gauche une fois la séquence avancée
     const showOverlay = progress >= 0.68 && exitAlpha > 0.55;
     s.overlay.classList.toggle('is-visible', showOverlay);
   });
@@ -211,7 +210,6 @@ function updateScrollTargets() {
 
 function animate() {
   studios.forEach((s) => {
-    // Smoothly ease opacity & subtle zoom during crossfade
     s.currentOpacity += (s.targetOpacity - s.currentOpacity) * 0.14;
     if (s.currentOpacity < 0.004) {
       s.backdrop.style.opacity = '0';
@@ -224,7 +222,6 @@ function animate() {
     const subtleScale = 1 + (1 - s.currentOpacity) * 0.04;
     s.backdrop.style.transform = `scale(${subtleScale.toFixed(4)})`;
 
-    // Smoothly ease frame scrubbing (forward & rewind)
     s.currentFrame += (s.targetFrame - s.currentFrame) * 0.14;
     const frameIndex = Math.round(s.currentFrame);
     const img = s.images[frameIndex];
@@ -246,16 +243,20 @@ preloadSequentially(0);
 updateScrollTargets();
 animate();
 
-// ---------- Navigation and search ----------
+// ---------- Navigation, recherche et contact ----------
 
-// Scroll to the part of a studio section where its card is visible
 function goToStudio(id) {
   const section = document.getElementById(id);
-  const distance = section.offsetHeight - window.innerHeight;
-  window.scrollTo({ top: section.offsetTop + distance * 0.8, behavior: 'smooth' });
+  if (!section) return;
+
+  if (section.classList.contains('studio-scrub')) {
+    const distance = section.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: section.offsetTop + distance * 0.8, behavior: 'smooth' });
+  } else {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
 }
 
-// Every link that starts with # uses goToStudio
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
@@ -263,14 +264,15 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-// Words that lead to each section
 const keywords = {
+  fandome: 'fandome accueil intro',
   disney: 'disney pixar star wars',
-  marvel: 'marvel avengers spider-man spiderman iron man x-men',
-  wb: 'warner bros harry potter looney tunes',
-  dc: 'dc batman superman wonder woman justice league',
-  netflix: 'netflix stranger things wednesday squid game',
+  marvel: 'marvel avengers spider-man spiderman deadpool iron man x-men fantastic four',
+  wb: 'warner bros harry potter wizarding world looney tunes',
+  dc: 'dc batman superman wonder woman justice league teen titans',
+  netflix: 'netflix stranger things money heist casa de papel squid game lucifer witcher',
   paramount: 'paramount transformers nickelodeon sonic',
+  contact: 'contact email telephone',
 };
 
 const searchForm = document.querySelector('.search');
@@ -290,5 +292,14 @@ searchForm.addEventListener('submit', (event) => {
   }
 });
 
-// Remove the error message when the user types again
 searchInput.addEventListener('input', () => searchInput.setCustomValidity(''));
+
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    contactForm.querySelector('.contact-status').textContent =
+      'Merci ! Votre message a bien été envoyé à FANDOME.';
+    contactForm.reset();
+  });
+}
