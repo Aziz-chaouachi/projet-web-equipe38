@@ -112,7 +112,7 @@ body {
 
 /* Pistes plus longues pour les séquences longues */
 .studio-scrub[data-theme="fandome"] {
-  height: 850vh;
+  height: 500vh;
 }
 
 .studio-scrub[data-theme="paramount"] {
